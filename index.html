@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PL brain</title>
+<meta name="claude:search" content="PL brain is a private reference on type theory, programming languages and database theory, built on quoted sources. Search 386 entries by name or text, read each one with the source's own words and a restatement, and follow its links to related entries. A map shows how the entries and 23 explanation and comparison pages connect. Views are large tables of how systems differ: the first sets Lean 4, Rocq, Agda, Book HoTT and cubical type theory side by side, row by row, with what each includes or lacks and which statements hold in it, each cell sourced; search shows the rows that might answer a question.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- phone copy: added by brain/bin/phone.py -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e5e9ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a2029" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PL brain">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="phone.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Math&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+:root{
+  color-scheme:light;
+  --paper:#eef1f5; --panel:#e5e9ef; --card:#f7f9fb; --quote:#f9fafc;
+  --ink:#17202c; --ink-2:#435063; --ink-3:#5a6577; --rule:#2a3442;
+  --line:#cfd6df; --line-2:#dfe4ea;
+  --accent:#2453c2; --accent-soft:rgba(36,83,194,.11); --accent-ink:#ffffff;
+  --edge:rgba(40,52,70,.16); --edge-hi:rgba(36,83,194,.75); --halo:rgba(238,241,245,.85);
+  --g-syntax:#1d95b3; --g-typing:#b5390f; --g-semantics:#72309b;
+  --g-equality:#29754a; --g-dependent:#d5528f; --g-databases:#b08038;
+  /* status tones in views: text colour, and the tint behind it */
+  --t-yes:#1d6a3f; --t-yes-bg:#e0efe5; --t-partly:#7f5208; --t-partly-bg:#f4e9d3;
+  --t-neither:#465264; --t-neither-bg:#e3e7ed; --t-no:#a2330d; --t-no-bg:#f7e2da;
+  --sans:"IBM Plex Sans","Noto Sans Math","STIX Two Math",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"STIX Two Text","STIX Two Math","Noto Sans Math",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono","STIX Two Math","Noto Sans Math",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#151a22; --panel:#1a2029; --card:#1c232d; --quote:#1a212b;
+    --ink:#dfe5ee; --ink-2:#aab5c4; --ink-3:#8f9aab; --rule:#c4cedb;
+    --line:#323b48; --line-2:#262e39;
+    --accent:#8aaeff; --accent-soft:rgba(138,174,255,.14); --accent-ink:#0f1520;
+    --edge:rgba(196,206,219,.14); --edge-hi:rgba(138,174,255,.8); --halo:rgba(21,26,34,.85);
+    --g-syntax:#36a5bf; --g-typing:#dc7e75; --g-semantics:#6665cf;
+    --g-equality:#8c9b05; --g-dependent:#b64991; --g-databases:#925f1e;
+    --t-yes:#8ad3a3; --t-yes-bg:rgba(84,178,118,.17); --t-partly:#e8bf6d; --t-partly-bg:rgba(214,160,60,.17);
+    --t-neither:#b7c1cf; --t-neither-bg:rgba(160,175,195,.14); --t-no:#f4a089; --t-no-bg:rgba(232,112,82,.17);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#151a22; --panel:#1a2029; --card:#1c232d; --quote:#1a212b;
+  --ink:#dfe5ee; --ink-2:#aab5c4; --ink-3:#8f9aab; --rule:#c4cedb;
+  --line:#323b48; --line-2:#262e39;
+  --accent:#8aaeff; --accent-soft:rgba(138,174,255,.14); --accent-ink:#0f1520;
+  --edge:rgba(196,206,219,.14); --edge-hi:rgba(138,174,255,.8); --halo:rgba(21,26,34,.85);
+  --g-syntax:#36a5bf; --g-typing:#dc7e75; --g-semantics:#6665cf;
+  --g-equality:#8c9b05; --g-dependent:#b64991; --g-databases:#925f1e;
+  --t-yes:#8ad3a3; --t-yes-bg:rgba(84,178,118,.17); --t-partly:#e8bf6d; --t-partly-bg:rgba(214,160,60,.17);
+  --t-neither:#b7c1cf; --t-neither-bg:rgba(160,175,195,.14); --t-no:#f4a089; --t-no-bg:rgba(232,112,82,.17);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);overflow:hidden;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+button,input,select{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* frame */
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:320px minmax(0,1fr);grid-template-areas:"top top" "find read"}
+#app.hood{grid-template-columns:320px minmax(0,1fr) 300px;grid-template-areas:"top top top" "find read hood"}
+#top{grid-area:top;display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+#brand{font-weight:600;color:var(--ink);letter-spacing:.01em}
+#brand small{font-weight:400;color:var(--ink-3);margin-left:8px}
+#top .sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px;cursor:pointer;color:var(--ink-2);font-size:13px;line-height:1.4}
+.btn:hover{border-color:var(--ink-3);color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+#find{grid-area:find;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--panel)}
+#read{grid-area:read;overflow-y:auto;overflow-x:hidden;min-width:0;min-height:0;position:relative}
+#hood{grid-area:hood;overflow-y:auto;overflow-x:hidden;border-left:1px solid var(--line);background:var(--panel);padding:16px;min-width:0}
+#hood[hidden]{display:none}
+#tabs{display:none}
+
+/* find column */
+.fbox{padding:14px 16px 10px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.search{position:relative}
+#q{width:100%;padding:8px 34px 8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--card)}
+#q::placeholder{color:var(--ink-3)}
+.kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:12px var(--mono);color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filters label{display:grid;gap:2px;font-size:12px;color:var(--ink-3)}
+.filters select{padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:13px;min-width:0}
+#count{font-size:12px;color:var(--ink-3);display:flex;justify-content:space-between;gap:8px}
+#count button{border:0;background:none;color:var(--accent);cursor:pointer;padding:0;font-size:12px}
+#list{list-style:none;margin:0;padding:4px 0 24px;overflow-y:auto;overflow-x:hidden;flex:1;min-height:0}
+#list .gh{padding:12px 16px 4px;font-size:12px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:7px;position:sticky;top:0;background:var(--panel);z-index:1}
+#list a.it{scroll-margin-top:34px;display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:8px;padding:5px 16px;color:var(--ink);border-left:3px solid transparent}
+#list a.it:hover{background:var(--accent-soft);text-decoration:none}
+#list a.it.cur{border-left-color:var(--accent);background:var(--accent-soft)}
+#list a.it.act{outline:2px solid var(--accent);outline-offset:-2px}
+#list .t{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+#list .k{grid-column:2;font-size:12px;color:var(--ink-3)}
+#list .why{grid-column:2;font-size:12px;color:var(--ink-2);overflow-wrap:anywhere}
+#list .why mark{background:var(--accent-soft);color:inherit;border-radius:2px}
+#list .empty{padding:16px;color:var(--ink-2);font-size:14px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-top:5px;flex:none}
+.dot.pg{border-radius:1px;transform:rotate(45deg) scale(.85);background:var(--ink-2)}
+.g-syntax{background:var(--g-syntax)}.g-typing{background:var(--g-typing)}.g-semantics{background:var(--g-semantics)}
+.g-equality{background:var(--g-equality)}.g-dependent{background:var(--g-dependent)}.g-databases{background:var(--g-databases)}
+
+/* reader */
+.wrap{max-width:780px;margin:0 auto;padding:22px 24px 64px}
+.lede{color:var(--ink-2);margin:0 0 18px;max-width:62ch}
+h1,h2,h3,h4{line-height:1.25;font-weight:600}
+.view h2{font-size:17px;margin:30px 0 8px}
+.view h3{font-size:15px;margin:22px 0 6px}
+.view h4{font-size:14px;margin:18px 0 4px}
+.view p{margin:0 0 10px}
+.view p,.view li,.view dd,.cite{overflow-wrap:break-word}
+.view ul,.view ol{margin:0 0 10px;padding-left:22px}
+.view li{margin:2px 0}
+code{font:0.9em var(--mono);background:var(--line-2);border-radius:3px;padding:0 3px;overflow-wrap:anywhere}
+pre{font:13px/1.5 var(--mono);background:var(--card);border:1px solid var(--line-2);border-radius:6px;padding:10px 12px;overflow-x:auto;margin:0 0 12px;max-width:100%}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.tbl{overflow-x:auto;max-width:100%;margin:0 0 14px;border:1px solid var(--line-2);border-radius:6px}
+.tbl table{border-collapse:collapse;font-size:13.5px;min-width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--line-2);padding:6px 9px;text-align:left;vertical-align:top;min-width:9ch}
+.tbl th{background:var(--card);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.voice{font-size:12px;color:var(--ink-3);font-weight:400;margin-left:8px;letter-spacing:0}
+.meta{font-size:13px;color:var(--ink-2);margin:0 0 4px}
+.aliases{font-size:13px;color:var(--ink-3);margin:2px 0 6px;overflow-wrap:anywhere}
+
+/* the inference rule */
+.rule{display:inline-grid;grid-template-columns:minmax(0,auto) auto;max-width:100%;margin:6px 0 12px;column-gap:10px;align-items:end}
+.prem{display:flex;flex-wrap:wrap;justify-content:center;column-gap:26px;row-gap:4px;padding:0 6px 5px;font-size:14px;min-width:0}
+.prem a{max-width:34ch}
+.bar{grid-column:1;border-top:1.5px solid var(--rule);height:0}
+.rname{grid-column:2;grid-row:2 / span 1;align-self:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);transform:translateY(-1px);white-space:nowrap}
+.concl{grid-column:1;text-align:center;padding:6px 6px 0;min-width:0}
+.concl h1{font-size:22px;margin:0;overflow-wrap:anywhere}
+.axiom .prem{padding:0}
+.rule .gname{display:block;font-size:12px;color:var(--ink-3);font-weight:400;margin-top:4px}
+
+/* quotes */
+.src{margin:0 0 14px}
+.quote{margin:0 0 12px;padding:10px 14px;background:var(--quote);border-left:3px solid var(--rule);border-radius:0 6px 6px 0;font:16.5px/1.5 var(--serif);overflow-x:hidden}
+.quote p{margin:0 0 8px}.quote p:last-child{margin-bottom:0}
+.quote .pre{white-space:pre;overflow-x:auto;font:13.5px/1.45 var(--mono);margin:0 0 8px;padding:2px 0}
+.quote .brk{white-space:pre-wrap}
+.quote .qpage{display:block;font:12px var(--sans);color:var(--ink-3);margin-top:4px}
+.quote ul,.quote ol{padding-left:22px;margin:0 0 8px}
+.quote dl{margin:0 0 8px}.quote dt{font-weight:600}.quote dd{margin:0 0 4px 18px}
+.quote .xref{font:12px var(--mono);color:var(--ink-3)}
+.quote .sc{font-variant:small-caps}
+.quote .tbl table{font:15px var(--serif)}
+.mathd{display:block;overflow-x:auto;overflow-y:hidden;margin:6px 0;padding:2px 0}
+.mathpar{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:center;margin:8px 0}
+.mathpar .mathd{margin:2px 0}
+.katex{font-size:1.04em}
+.cite{font-size:13px;color:var(--ink-2);margin:-2px 0 16px}
+/* a citation inside running text: smaller and in brackets, so the sentence still reads */
+.view sub,.view sup{font-size:.8em;line-height:0}
+.view .gap{display:inline-block}
+.view p .xl,.view li .xl,.view td .xl,.view .vcell .xl{font-size:.88em}
+.view p .xl::before,.view li .xl::before,.view td .xl::before,.view .vcell .xl::before{content:"["}
+.view p .xl::after,.view li .xl::after,.view td .xl::after,.view .vcell .xl::after{content:"]"}
+
+/* pages, start */
+.qs{list-style:none;padding:0;margin:0 0 6px}
+.qs li{margin:0 0 3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line-2);border-radius:8px;padding:10px 12px;min-width:0}
+.card h3{margin:0 0 4px;font-size:14.5px}
+.card ul{list-style:none;padding:0;margin:0;font-size:13.5px;color:var(--ink-2)}
+.card li{margin:2px 0}
+.card li a{color:var(--ink-2)}
+.card li a:hover{color:var(--accent)}
+.minimap{position:relative;height:440px;border:1px solid var(--line-2);border-radius:8px;background:var(--card);overflow:hidden;margin:0 0 8px}
+.kindtag{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0 0 2px}
+.notfound{color:var(--ink-2)}
+.loading{color:var(--ink-3);font-size:14px}
+
+/* map */
+#read.mapmode{overflow:hidden}
+.mapv{position:absolute;inset:0}
+.mapv canvas,.minimap canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.minimap canvas{touch-action:pan-y}
+.mapv canvas.drag,.minimap canvas.drag{cursor:grabbing}
+.mapv canvas.onnode,.minimap canvas.onnode{cursor:pointer}
+.mapctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;z-index:2}
+.mapctl .row{display:flex;gap:6px}
+.mapctl .btn{min-width:34px;min-height:32px;background:var(--card)}
+.mapctl label{font-size:12.5px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.maptip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:13px;max-width:260px;box-shadow:0 2px 10px rgba(0,0,0,.12);z-index:3}
+.maptip small{display:block;color:var(--ink-3);font-size:12px}
+.maphint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--ink-3);z-index:2;background:var(--halo);padding:2px 6px;border-radius:4px}
+
+/* neighbourhood */
+#hood h2{font-size:13px;margin:0 0 8px;color:var(--ink-2);font-weight:600}
+#hood .hg{display:block;width:100%;height:auto;margin:0 0 12px}
+#hood .rel{margin:0 0 12px}
+#hood .rel h3{font-size:12px;font-weight:600;color:var(--ink-3);margin:0 0 3px;letter-spacing:.02em}
+#hood .rel ul{list-style:none;padding:0;margin:0}
+#hood .rel li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:7px;font-size:13.5px;line-height:1.35;margin:0 0 4px}
+#hood .rel li a{overflow-wrap:anywhere}
+.hg text{font:10.5px var(--sans);fill:var(--ink-2)}
+.hg .c text{font-weight:600;fill:var(--ink)}
+.hg a:hover text,.hg a:focus text{fill:var(--accent)}
+.hg line{stroke:var(--edge);stroke-width:1.2}
+#read #hood{border:0;border-top:1px solid var(--line);background:none;max-width:780px;margin:0 auto;padding:18px 24px 48px}
+#read #hood .hg{max-width:340px}
+
+/* views: tables of how systems differ */
+.dot.vw{border-radius:1px;background:var(--ink-2);transform:scale(.9)}
+.chip{display:inline-flex;align-items:baseline;gap:4px;font-size:12px;line-height:1.35;padding:0 6px;border-radius:9px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);white-space:nowrap;font-weight:500;font-family:var(--sans)}
+.chip .gl{font-weight:600}
+.chip b{font-weight:600;color:var(--ink)}
+.t-yes{color:var(--t-yes);background:var(--t-yes-bg)}.t-partly{color:var(--t-partly);background:var(--t-partly-bg)}
+.t-neither{color:var(--t-neither);background:var(--t-neither-bg)}.t-no{color:var(--t-no);background:var(--t-no-bg)}
+.sup{display:inline-block;font-size:10.5px;line-height:1.4;color:var(--ink-3);border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-left:4px;letter-spacing:.02em;vertical-align:1px;white-space:nowrap}
+.sup.s-brain{color:var(--ink-2)}.sup.s-none{border-style:dashed}
+.strip{display:flex;flex-wrap:wrap;gap:3px 4px;margin:3px 0 1px}
+.strip .chip{font-size:11.5px;padding:0 5px}
+.strip .chip.hl{box-shadow:0 0 0 1.5px currentColor;font-weight:600}
+.wrap.wide{max-width:1240px}
+.vtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex:none}
+.seg button{border:0;border-right:1px solid var(--line);background:var(--card);padding:5px 12px;cursor:pointer;color:var(--ink-2);font-size:13px}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
+.seg button:focus-visible{outline-offset:-3px}
+.vintro{margin:4px 0 14px;max-width:78ch}
+.vintro summary{cursor:pointer;color:var(--ink-2);font-size:14px}
+.vintro[open] summary{margin-bottom:8px}
+.vintro dl{margin:6px 0 0;font-size:14px}.vintro dt{font-weight:600;margin-top:4px}.vintro dd{margin:0 0 2px 16px;color:var(--ink-2)}
+.vlegend{font-size:12.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:0 0 10px}
+.vlegend .sup{margin-left:0}
+.vctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--ink-2);margin:0 0 10px}
+.vctl fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;min-width:0}
+.vctl legend{float:left;font-weight:600;padding:0;margin-right:2px}
+.vctl label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+.vctl select{padding:3px 5px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:13px;max-width:100%}
+.vnote{font-size:12.5px;color:var(--ink-3);margin:0 0 6px}
+.tbl.vt{max-height:calc(100dvh - 120px);overflow:auto;background:var(--card);overscroll-behavior:contain}
+.vt table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;min-width:calc(200px + var(--nc)*164px)}
+.vt thead th:first-child{width:200px}
+.vt th,.vt td{border-right:1px solid var(--line-2);padding:7px 9px}
+.vt th:last-child,.vt td:last-child{border-right:0}
+.vt thead th{position:sticky;top:0;z-index:2;background:var(--panel);white-space:nowrap;border-bottom:1px solid var(--line)}
+.vt thead th:first-child{left:0;z-index:3}
+.vt tbody th{position:sticky;left:0;z-index:1;background:var(--card);font-weight:500;min-width:200px;max-width:250px;box-shadow:1px 0 0 var(--line)}
+.vt td{min-width:164px;max-width:290px;background:var(--card);cursor:pointer}
+.vt tr.vg th{background:var(--panel);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);padding:9px 9px 5px;cursor:default;max-width:none}
+.vt tr.vg th span{position:sticky;left:9px}
+.vt tbody tr:last-child>*{border-bottom:0}
+.vt tr[data-row]{scroll-margin-top:84px}
+.rbtn{display:flex;gap:6px;align-items:flex-start;width:100%;border:0;background:none;padding:0;margin:0;text-align:left;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;line-height:1.35}
+.rbtn .caret{color:var(--ink-3);font-size:11px;margin-top:3px;transition:transform .12s}
+.rbtn[aria-expanded="true"] .caret{transform:rotate(90deg)}
+.rkind{display:block;font-size:11.5px;color:var(--ink-3);font-weight:400;margin:2px 0 0 17px}
+.vt .about{display:none;font-weight:400;font-size:13px;color:var(--ink-2);margin:6px 0 4px 17px}
+.vt .rlink{display:none;font-weight:400;font-size:12px;margin-left:17px}
+.vt tr.open .about,.vt tr.open .rlink{display:block}
+.vt .ct{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;color:var(--ink-2);font-size:13px;line-height:1.45}
+.vt tr.open .ct{display:block;-webkit-line-clamp:unset;color:var(--ink)}
+.vt tr.hit>*{background-image:linear-gradient(var(--accent-soft),var(--accent-soft))}
+.vt tr.hit>th{box-shadow:inset 3px 0 0 var(--accent),1px 0 0 var(--line)}
+.vt td:hover{background-image:linear-gradient(var(--accent-soft),var(--accent-soft))}
+.pgrp{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);margin:18px 0 8px}
+.prow{border:1px solid var(--line-2);border-radius:8px;background:var(--card);padding:10px 12px;margin:0 0 10px;scroll-margin-top:12px}
+.prow h3{margin:0 0 2px;font-size:15px}
+.prow .about{font-size:13.5px;color:var(--ink-2);margin:0 0 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vcell{background:var(--quote);border:1px solid var(--line-2);border-radius:6px;padding:7px 9px;min-width:0;font-size:13.5px}
+.vcell .ch{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline;margin:0 0 4px}
+.vcell .ch b{font-weight:600}
+.agree{list-style:none;padding:0;margin:6px 0 0;font-size:13.5px}
+.agree li{margin:0 0 4px}
+.vmapw{overflow:auto;border:1px solid var(--line-2);border-radius:8px;background:var(--card);max-height:70vh}
+.vmapw svg{display:block;margin:0 auto}
+.vmapw .edge{stroke:var(--ink-2);stroke-width:1.6;fill:none}
+.vmapw .edge.con{stroke:var(--t-no);stroke-dasharray:7 5}
+.vmapw .edge.join{stroke:var(--ink-3);stroke-width:1.2}
+.vmapw .arrow{fill:var(--ink-2)}
+.vmapw .xmark circle{fill:var(--card);stroke:var(--t-no);stroke-width:1.4}
+.vmapw .xmark text{fill:var(--t-no);font:700 12px var(--sans)}
+.vmapw .jn{fill:var(--ink-2)}
+.mn{cursor:pointer;outline:none}
+.mn rect.box{stroke:currentColor;stroke-width:1.4}
+.mn.t-yes rect.box{fill:var(--t-yes-bg)}.mn.t-partly rect.box{fill:var(--t-partly-bg)}.mn.t-neither rect.box{fill:var(--t-neither-bg)}.mn.t-no rect.box{fill:var(--t-no-bg)}
+.mn{background:none}
+.mn rect.under{fill:var(--card)}
+.mn .t1{font:600 12px var(--sans);fill:var(--ink)}
+.mn .t2{font:500 11.5px var(--sans);fill:currentColor}
+.mn rect.ring{fill:none;stroke:var(--accent);stroke-width:2;display:none}
+.mn:focus-visible rect.ring{display:block}
+.mn[aria-pressed="true"] rect.box{stroke:var(--accent);stroke-width:3}
+.mn:hover rect.box{stroke-width:2.4}
+.vsel{margin:12px 0 0}
+.vsel h3{margin:0 0 2px;font-size:16px}
+.vsel .cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0}
+.vsel ul{margin:4px 0 0;padding-left:20px;font-size:13.5px}
+.inviews{border:1px solid var(--line-2);border-left:3px solid var(--accent);background:var(--card);border-radius:0 8px 8px 0;padding:8px 12px 6px;margin:2px 0 16px}
+.inviews h2{font-size:14px!important;margin:0 0 4px!important}
+.inviews ul{list-style:none;padding:0;margin:0}
+.inviews li{margin:0 0 7px;font-size:14px}
+.inviews .vname{font-size:12px;color:var(--ink-3);margin-left:6px}
+#list .vh{background:var(--panel)}
+#list .vh small{font-weight:400;color:var(--ink-3)}
+#list a.it.vr .k{font-size:11.5px}
+#list .strip{grid-column:2}
+#list .vend{height:6px;border-bottom:1px solid var(--line);margin:0 16px 4px}
+.vcards .card p{margin:6px 0 0;font-size:12.5px;color:var(--ink-3)}
+@media (max-width:760px){
+  .vt table{min-width:calc(128px + var(--nc)*156px)}
+  .vt thead th:first-child{width:128px}
+  .vt tbody th{min-width:124px;max-width:150px}
+  .vt td{min-width:156px}
+  .tbl.vt{max-height:calc(100dvh - 160px)}
+  .rkind,.vt .about,.vt .rlink{margin-left:0}
+}
+@media (max-width:540px){.two{grid-template-columns:minmax(0,1fr)}}
+
+@media (max-width:1100px){
+  #app.hood{grid-template-columns:300px minmax(0,1fr);grid-template-areas:"top top" "find read"}
+}
+@media (max-width:760px){
+  #app,#app.hood{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top" "main" "tabs"}
+  #find,#read{grid-area:main;border:0}
+  #app[data-tab="find"] #read{display:none}
+  #app:not([data-tab="find"]) #find{display:none}
+  #tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--panel);padding-bottom:env(safe-area-inset-bottom)}
+  #tabs button{border:0;background:none;padding:10px 0 12px;font-size:14px;color:var(--ink-2);cursor:pointer}
+  #tabs button[aria-current="page"]{color:var(--accent);font-weight:600;box-shadow:inset 0 2px 0 var(--accent)}
+  .wrap{padding:16px 16px 48px}
+  #read #hood{padding:16px 16px 40px}
+  #brand small,#maplink{display:none}
+  .minimap{height:340px}
+  .concl h1{font-size:20px}
+  .quote{padding:9px 11px;font-size:16px}
+}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app" data-tab="read">
+  <header id="top">
+    <a id="brand" href="#" aria-label="PL brain, start">PL brain <small>type theory, programming languages, databases</small></a>
+    <span class="sp"></span>
+    <a class="btn" id="maplink" href="#map">Map</a>
+    <button class="btn" id="theme" type="button" aria-label="Colour theme: follows the system">Theme: auto</button>
+  </header>
+  <section id="find" aria-label="Find">
+    <div class="fbox">
+      <div class="search">
+        <label for="q" class="sr">Search entries and pages</label>
+        <input id="q" type="search" placeholder="Search titles, other names, text" autocomplete="off" spellcheck="false" aria-controls="list" aria-describedby="count">
+        <span class="kbd" aria-hidden="true">/</span>
+      </div>
+      <div class="filters">
+        <label for="fg">Group<select id="fg"><option value="">All groups</option></select></label>
+        <label for="fk">Kind<select id="fk"><option value="">All kinds</option></select></label>
+      </div>
+      <div id="count" aria-live="polite"></div>
+    </div>
+    <ul id="list" aria-label="Entries"></ul>
+  </section>
+  <main id="read" tabindex="-1" aria-label="Reader"></main>
+  <aside id="hood" aria-label="Linked entries" hidden></aside>
+  <nav id="tabs" aria-label="Views">
+    <button id="tab-find" type="button">Find</button>
+    <button id="tab-read" type="button">Read</button>
+    <button id="tab-map" type="button">Map</button>
+  </nav>
+</div>
+
+<script id="core">
+/* Text rendering: Markdown for Claude's sections and pages, plain text or TeX for the quotes.
+   Kept free of the DOM so it can be tested outside the browser. */
+var Core = (function(){
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const MACROS = {
+  "\\UU":"\\mathcal{U}","\\U":"\\mathcal{U}","\\type":"\\mathcal{U}","\\P":"\\mathbb{P}","\\N":"\\mathbb{N}","\\nat":"\\mathbb{N}",
+  "\\scott":"\\llbracket #1\\rrbracket","\\rec":"\\mathsf{rec}","\\inv":"\\mathsf{inv}","\\acc":"\\mathsf{acc}","\\intro":"\\mathsf{intro}",
+  "\\mk":"\\mathsf{mk}","\\lift":"\\mathsf{lift}","\\sound":"\\mathsf{sound}","\\nonempty":"\\mathsf{nonempty}","\\imax":"\\mathsf{imax}",
+  "\\lvl":"\\mathsf{lvl}","\\ctor":"\\ \\mathsf{ctor}","\\spec":"\\ \\mathsf{spec}","\\LE":"\\ \\mathsf{LE}","\\vep":"\\varepsilon",
+  "\\elet":"\\mathsf{let}\\;#1\\;\\mathsf{in}\\;#2","\\conv":"\\mathrel{\\downarrow}",
+  "\\wtype":"\\mathsf{W}_{(#1)}\\,","\\w":"\\mathsf{W}","\\prd":"\\prod_{(#1)}\\,","\\tprd":"\\textstyle\\prod_{(#1)}\\,",
+  "\\dprd":"\\prod(#1)\\,","\\lprd":"\\prod(#1),\\,","\\sm":"\\sum_{(#1)}\\,","\\lam":"\\lambda #1.\\,","\\lamu":"\\lambda (#1).\\,",
+  "\\refl":"\\mathsf{refl}_{#1}","\\jdeq":"\\equiv","\\defeq":"\\vcentcolon\\equiv","\\eqv":"(#1\\simeq #2)","\\eqvspaced":"#1\\;\\simeq\\;#2",
+  "\\Parens":"\\left(#1\\right)","\\happly":"\\mathsf{happly}","\\idtoeqv":"\\mathsf{idtoeqv}","\\isprop":"\\mathsf{isProp}",
+  "\\indid":"\\mathsf{ind}_{=_{#1}}","\\tup":"\\mathopen{}(#1,\\,#2)\\mathclose{}","\\unit":"\\mathbf{1}","\\emptyt":"\\mathbf{0}",
+  "\\supp":"\\mathsf{sup}","\\suc":"\\mathsf{succ}","\\Subst":"\\mathsf{Subst}","\\Weak":"\\mathsf{Wkg}","\\Vble":"\\mathsf{Vble}",
+  "\\wfctx":"#1\\ \\mathsf{ctx}","\\ctx":"\\mathsf{ctx}","\\emptyctx":"\\cdot","\\tmtp":"#1:#2","\\oftp":"#1\\vdash #2:#3",
+  "\\jdeqtp":"#1\\vdash #2\\equiv #3:#4","\\production":"\\mathrel{::=}","\\accentset":"\\overset{#1}{#2}","\\hfil":"",
+  "\\id":"#1 = #2","\\idA":"#2 =_{#1} #3","\\textsc":"\\textsf{#1}","\\textlambda":"\\lambda","\\mathstrut":"\\vphantom{(}","\\mbox":"\\text{#1}","\\leftsquigarrow":"\\mathrel{\\text{⇜}}"
+};
+const TEXT_MACROS = new Set(["happly","idtoeqv","isprop","UU","N","nat","P","U","type","w","emptyt","unit"]);
+// read a TeX argument at i: {...} with nesting, or a single token
+function arg(s,i){
+  while(s[i]===" "||s[i]==="\n") i++;
+  if(s[i]==="{"){let d=0,j=i;for(;j<s.length;j++){if(s[j]==="\\"){j++;continue}if(s[j]==="{")d++;else if(s[j]==="}"){d--;if(!d)break}}return [s.slice(i+1,j),j+1]}
+  if(s[i]==="\\"){const m=/^\\([A-Za-z]+|.)/.exec(s.slice(i));return [m[0],i+m[0].length]}
+  return [s[i]||"",i+1];
+}
+function opt(s,i){ if(s[i]!=="[") return [null,i]; let d=0,j=i; for(;j<s.length;j++){if(s[j]==="[")d++;else if(s[j]==="]"){d--;if(!d)break}} return [s.slice(i+1,j),j+1]; }
+// rewrite commands with arguments that KaTeX cannot take as macros
+function fixMath(m){
+  m=m.replace(/\\(?:label|index|indexdef|symlabel)\{[^{}]*\}/g,"").replace(/\\text\{\\T3\\textlambda\}/g,"\\lambda ").replace(/\\T3/g,"");
+  m=m.replace(/\\textsc\{right=/g,"\\textsc{");
+  m=m.replace(/\\color\[[a-z]+\]\{[^{}]*\}/g,"").replace(/\\color\{[^{}]*\}/g,"");
+  m=m.replace(/\\left\s*\\llbracket/g,"\\llbracket").replace(/\\right\s*\\rrbracket/g,"\\rrbracket");
+  m=m.replace(/\\begin\{array\}(\[[^\]]*\])?\{((?:[^{}]|\{[^{}]*\})*)\}/g,(_,o,spec)=>"\\begin{array}{"+spec.replace(/[@!]\{(?:[^{}]|\{[^{}]*\})*\}/g,"")+"}");
+  m=m.replace(/\\begin\{align\*?\}/g,"\\begin{aligned}").replace(/\\end\{align\*?\}/g,"\\end{aligned}");
+  m=m.replace(/\\(hskip|vskip)\s*-?[\d.]+\s*(pt|em|ex|mu)(\s*plus\s*[\d.]+\s*(pt|em|ex|fil+))?(\s*minus\s*[\d.]+\s*(pt|em|ex))?/g,"\\$1$2 ");
+  m=m.replace(/\\(hskip|vskip)(pt|em|ex|mu) /g,"\\quad ");
+  let out="",i=0;
+  while(i<m.length){
+    const r=/\\(id|href|inferrule)\b(\*?)/g; r.lastIndex=i; const x=r.exec(m);
+    if(!x){out+=m.slice(i);break}
+    out+=m.slice(i,x.index); let j=x.index+x[0].length;
+    if(x[1]==="id"){const [o,j1]=opt(m,j); if(o!==null){const [a,j2]=arg(m,j1),[b,j3]=arg(m,j2);out+=`\\idA{${o}}{${fixMath(a)}}{${fixMath(b)}}`;i=j3}else{out+="\\id";i=j}}
+    else if(x[1]==="href"){const [,j1]=arg(m,j),[t,j2]=arg(m,j1);out+=`{${t}}`;i=j2}
+    else {const [o,j1]=opt(m,j),[p,j2]=arg(m,j1),[c,j3]=arg(m,j2);
+      const name=o&&/right=([^,\]]*)/.exec(o); let prem=fixMath(p).replace(/\\\\/g,"\\qquad ").trim(); if(!prem||prem==="\\") prem="\\phantom{x}";
+      out+=`\\dfrac{${prem}}{${fixMath(c)}}${name?`\\;{\\scriptsize ${name[1].replace(/\$/g,"").replace(/\\textsc\{([^}]*)\}/g,"\\textsf{$1}")}}`:""}`; i=j3}
+  }
+  return out;
+}
+let katexRender = null; // set by the page (window.katex) or the test
+function math(src,display){
+  const t=fixMath(src);
+  if(!katexRender) return `<code>${esc(src)}</code>`;
+  try{ return katexRender(t,{displayMode:display,throwOnError:false,strict:"ignore",trust:false,macros:Object.assign({},MACROS),output:"htmlAndMathml"}); }
+  catch(e){ return `<code class="texerr">${esc(src)}</code>`; }
+}
+const MATHENV=/^\\begin\{(equation\*?|align\*?|gather\*?|displaymath|mathpar|mathparpagebreakable)\}/;
+/* Pull math out of a quote, leaving \u0001n\u0002 markers. full=true for LaTeX sources. */
+function extractMath(q,full,store){
+  let out="",i=0;
+  const put=(src,disp,kind)=>{store.push({src,disp,kind});return "\u0001"+(store.length-1)+"\u0002"};
+  while(i<q.length){
+    const c=q[i];
+    if(full&&c==="%"&&q[i-1]!=="\\"){const e=q.indexOf("\n",i);i=e<0?q.length:e;continue}
+    if(full&&c==="\\"&&q[i+1]==="$"){out+="$";i+=2;continue}
+    if(c==="$"&&q[i+1]==="$"){const e=q.indexOf("$$",i+2);if(e>0){out+=put(q.slice(i+2,e),true);i=e+2;continue}}
+    if(c==="$"){let e=i+1,dep=0;while(e<q.length){const ch=q[e];if(ch==="\\"){e+=2;continue}if(ch==="{")dep++;else if(ch==="}")dep--;else if(ch==="$"&&dep<=0)break;e++}
+      if(e<q.length){const src=q.slice(i+1,e);const before=out.slice(out.lastIndexOf("\n")+1),after=q.slice(e+1,(q.indexOf("\n",e)+1||q.length+1)-1);
+        const alone=!before.trim()&&!after.trim()&&/\\begin|\\\\|\n/.test(src);
+        out+=put(src,alone);i=e+1;continue}}
+    if(full&&c==="\\"&&(q[i+1]==="["||q[i+1]==="(")){const close=q[i+1]==="["?"\\]":"\\)";const e=q.indexOf(close,i+2);if(e>0){out+=put(q.slice(i+2,e),q[i+1]==="[");i=e+2;continue}}
+    if(full&&c==="\\"){const m=MATHENV.exec(q.slice(i));if(m){const end="\\end{"+m[1]+"}";const e=q.indexOf(end,i);if(e>0){
+      let body=q.slice(i+m[0].length,e);
+      if(/^mathpar/.test(m[1])){out+="\n\n"+put(body,true,"mathpar")+"\n\n";}
+      else{ if(/^align/.test(m[1])) body="\\begin{aligned}"+body+"\\end{aligned}"; if(/^gather/.test(m[1])) body="\\begin{gathered}"+body+"\\end{gathered}"; out+="\n\n"+put(body,true)+"\n\n"; }
+      i=e+end.length;continue}}}
+    out+=c;i++;
+  }
+  return out;
+}
+function renderMath(store,i){
+  const m=store[i];
+  if(m.kind==="mathpar"){
+    const rules=m.src.replace(/\\(label|index)\{[^{}]*\}/g,"").split(/\\and\b|\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+    return `<span class="mathpar">${rules.map(r=>`<span class="mathd">${math(r,true)}</span>`).join("")}</span>`;
+  }
+  return m.disp?`<span class="mathd">${math(m.src,true)}</span>`:math(m.src,false);
+}
+const fillMath=(h,store)=>h.replace(/\u0001(\d+)\u0002/g,(_,i)=>renderMath(store,+i));
+
+/* text-mode LaTeX, on escaped text */
+const ENVNAME={theorem:"Theorem",thm:"Theorem",lem:"Lemma",lemma:"Lemma",corollary:"Corollary",cor:"Corollary",defn:"Definition",definition:"Definition",axiom:"Axiom",prop:"Proposition",rmk:"Remark",remark:"Remark"};
+function latexText(s,blocks,store){
+  s=s.replace(/\\(index|indexdef|label|symlabel)\{(?:[^{}]|\{[^{}]*\})*\}/g,"").replace(/\\indexsee\{[^{}]*\}\{[^{}]*\}/g,"");
+  s=s.replace(/\\(noindent|medskip|bigskip|smallskip|par|centering)\b\s*/g,"").replace(/\\(begin|end)\{center\}/g,"");
+  s=s.replace(/\\begin\{(itemize|enumerate|description)\}([\s\S]*?)\\end\{\1\}/g,(_,env,body)=>{
+    const items=body.split(/\\item\b/).slice(1);
+    let h;
+    if(env==="description") h="<dl>"+items.map(it=>{const [o,j]=opt(it.replace(/^\s*/,""),0);return (o!==null?`<dt>${inline(o)}</dt>`:"")+`<dd>${inline(it.replace(/^\s*/,"").slice(j))}</dd>`}).join("")+"</dl>";
+    else h=`<${env==="itemize"?"ul":"ol"}>`+items.map(it=>`<li>${inline(it)}</li>`).join("")+`</${env==="itemize"?"ul":"ol"}>`;
+    blocks.push(h); return "\n\n\u0003"+(blocks.length-1)+"\u0004\n\n";
+  });
+  s=s.replace(/\\begin\{tabular\}\{[^}]*\}([\s\S]*?)\\end\{tabular\}/g,(_,body)=>{
+    const head=/^\s*\\toprule([\s\S]*?)\\midrule/.exec(body);
+    const rows=b=>b.replace(/\\(toprule|midrule|bottomrule|hline)/g,"").split(/\\\\/).map(r=>r.trim()).filter(Boolean).map(r=>r.split("&amp;"));
+    let h='<div class="tbl"><table>';
+    if(head){h+="<thead>"+rows(head[1]).map(r=>"<tr>"+r.map(c=>`<th>${inline(c)}</th>`).join("")+"</tr>").join("")+"</thead>";body=body.slice(head[0].length)}
+    h+="<tbody>"+rows(body).map(r=>"<tr>"+r.map(c=>`<td>${inline(c)}</td>`).join("")+"</tr>").join("")+"</tbody></table></div>";
+    blocks.push(h); return "\n\n\u0003"+(blocks.length-1)+"\u0004\n\n";
+  });
+  s=s.replace(/\\begin\{([a-z]+)\}(\[[^\]]*\])?/g,(_,env,o)=>{
+    if(env==="proof") return "<em>Proof.</em> ";
+    const n=ENVNAME[env]; return n?`\n\n<strong>${n}</strong>${o?" ("+o.slice(1,-1)+")":""}. `:"";
+  }).replace(/\\end\{([a-z]+)\}/g,(_,env)=>env==="proof"?" □\n\n":"\n\n");
+  return inline(s);
+  function inline(t){
+    let out="",i=0;
+    while(i<t.length){
+      if(t[i]==="\\"){
+        const m=/^\\([A-Za-z]+)\*?|^\\(.)/.exec(t.slice(i)); const name=m[1]||m[2]; let j=i+m[0].length;
+        const one=(open,close)=>{const [a,k]=arg(t,j);out+=open+inline(a)+close;i=k};
+        if(m[2]){ const map={"\\":"<br>"," ":" ",",":"\u2009",";":" ","_":"_","%":"%","#":"#","{":"{","}":"}","/":"","-":"","@":""};
+          if(m[2]==="&"){ if(t.startsWith("amp;",j)) j+=4; out+="&amp;"; i=j; continue; }
+          if("\"'`^~".includes(m[2])){const [a,k]=arg(t,j);const acc={"\"":"\u0308","'":"\u0301","`":"\u0300","^":"\u0302","~":"\u0303"}[m[2]];out+=(a+acc).normalize("NFC");i=k;continue}
+          out+=(m[2] in map?map[m[2]]:m[2]); i=j; continue; }
+        if(/^(emph|define|textit|mathit)$/.test(name)){one("<em>","</em>");continue}
+        if(/^(textbf|bf)$/.test(name)&&t[j]==="{"){one("<strong>","</strong>");continue}
+        if(name==="textsc"){one('<span class="sc">',"</span>");continue}
+        if(name==="texttt"){one("<code>","</code>");continue}
+        if(/^(textrm|textsf|mbox|text|textnormal|textup)$/.test(name)){one("","");continue}
+        if(/^(cref|Cref|autoref|ref|eqref|pageref)$/.test(name)){const [a,k]=arg(t,j);out+=`<span class="xref" title="Cross-reference in the source">[${a}]</span>`;i=k;continue}
+        if(/^(cite|citep|citet)$/.test(name)){const [,k0]=opt(t,j);const [a,k]=arg(t,k0);out+=`<span class="xref">[${a}]</span>`;i=k;continue}
+        if(name==="footnote"){one(' <span class="xref">(footnote: </span>','<span class="xref">)</span>');continue}
+        if(name==="Agda"||name==="Coq"||name==="NuPRL"||name==="LaTeX"||name==="TeX"){out+={NuPRL:"NuPRL"}[name]||name;i=j;if(t[i]==="{"&&t[i+1]==="}")i+=2;continue}
+        if(name==="ldots"||name==="dots"){out+="…";i=j;continue}
+        if(name==="textendash"){out+="–";i=j;continue}
+        if(TEXT_MACROS.has(name)){out+="\u0001"+(store.push({src:"\\"+name,disp:false})-1)+"\u0002";i=j;continue}
+        if(name==="and"){out+=" ";i=j;continue}
+        out+=name; i=j; continue; // unknown: keep the word
+      }
+      if(t[i]==="{"||t[i]==="}"){i++;continue}
+      if(t[i]==="~"){out+="\u00a0";i++;continue}
+      if(t.startsWith("``",i)){out+="\u201c";i+=2;continue}
+      if(t.startsWith("''",i)){out+="\u201d";i+=2;continue}
+      if(t.startsWith("---",i)){out+="\u2014";i+=3;continue}
+      if(t.startsWith("--",i)){out+="\u2013";i+=2;continue}
+      out+=t[i];i++;
+    }
+    return out;
+  }
+}
+/* Lines whose layout carries meaning keep their breaks. */
+const CODEKW=/^\s*(fun|val|let|in|end|datatype|structure|struct|signature|sig|type|data|newtype|class|instance|where|module|import|def|theorem|lemma|inductive|structure|example|match|with|case|of|if|then|else|SELECT|FROM|WHERE|CREATE|INSERT|UPDATE|WITH|UNION|GROUP|ORDER|HAVING|Inductive|Fixpoint|Definition|Lemma|Proof|Qed|record|open|postulate|mutual|exception|local|and|\|)\b/;
+function layoutKind(lines){
+  if(lines.some(l=>/[─━│┌┐└┘├┤⎧⎨⎩⎰⎱⎪]|-{5,}|_{5,}/.test(l))) return "pre";
+  if(lines.some(l=>/^( {2,}|\t)\S/.test(l)&&lines.length>1)) return "pre";
+  if(lines.some(l=>/\S {3,}\S/.test(l))) return "pre";
+  if(lines.length===1){const l=lines[0].trim();if(l.length<70&&!/[.!?](\s|$)/.test(l)&&(CODEKW.test(l)||/::|->|=>|:=|^\w+\s.*=\s/.test(l)))return "pre"}
+  if(lines.length>1){
+    const code=lines.filter(l=>CODEKW.test(l)||/::|:=|->|=>|[{};]\s*$|^\s*\|/.test(l)).length;
+    if(code>=Math.max(2,lines.length*0.5)) return "pre";
+    const L=lines.map(l=>l.trim().length), max=Math.max(...L);
+    if(max>30 && L.slice(0,-1).some(n=>n<max*0.5)) return "brk";
+  }
+  return "flow";
+}
+/* x_{...} and x^{...} in plain text become real sub- and superscripts. So do ⇓_L, ρ|_S, Δ^i and C^n without braces: after a
+   symbol or Greek letter, or a capital standing alone before ^. Names like snake_case and '_weak stay. Works on escaped text, one line at a time.
+   In aligned text (pad) the width this saves is given back at the next gap, so columns stay where they were. */
+function scripts(t,pad){
+  const BARE=/^[_^]((?:[A-Za-z0-9∞⊥]|[α-ωΑ-Ω])+[′″]?)/, HOST=/[^\x00-\x7f]$|[|+)=]$/, CAP=/(^|[^A-Za-z0-9_])[A-Z]$/;
+  if(!/[_^][{A-Za-z0-9∞⊥α-ωΑ-Ω]/.test(t)) return t;
+  const width=h=>[...h.replace(/&[a-z]+;/g,"x")].length;
+  const cols=new Set(); // columns that at least two lines reach after two or more spaces
+  if(pad){const n={};t.split("\n").forEach(l=>{for(const m of l.matchAll(/\S {2,}(?=\S)/g)){const c=m.index+m[0].length;n[c]=(n[c]||0)+1;if(n[c]>1)cols.add(c)}})}
+  const conv=(str,top)=>{let out="",saved=0;
+    for(let k=0;k<str.length;k++){const ch=str[k];
+      if((ch==="_"||ch==="^")&&str[k+1]==="{"&&k>0&&!/\s/.test(str[k-1])){
+        let d=0,j=k+1;for(;j<str.length;j++){if(str[j]==="{")d++;else if(str[j]==="}"&&--d===0)break}
+        if(j<str.length&&j>k+2){const inner=str.slice(k+2,j),c=conv(inner),tag=ch==="_"?"sub":"sup";
+          out+=`<${tag}>${c.out}</${tag}>`;saved+=3+c.saved*.8+(width(inner)-c.saved)*.2;k=j;continue}}
+      if(ch==="_"||ch==="^"){const m=BARE.exec(str.slice(k)),b=str.slice(Math.max(0,k-2),k);
+        if(m&&(HOST.test(b)||(ch==="^"&&CAP.test(b)))){const tag=ch==="_"?"sub":"sup";out+=`<${tag}>${m[1]}</${tag}>`;saved+=1+width(m[1])*.2;k+=m[0].length-1;continue}}
+      if(top&&pad&&saved&&ch===" "&&(str[k+1]===" "||cols.has(k+1))){out+=`<span class="gap" style="width:${saved.toFixed(2)}ch"></span>`;saved=0}
+      out+=ch}
+    return {out,saved}};
+  return t.split("\n").map(l=>conv(l,true).out).join("\n");
+}
+function renderQuote(q,ent){
+  const store=[], blocks=[];
+  const full=ent.texfull, tex=ent.tex;
+  let s=tex?extractMath(q,full,store):q;
+  s=esc(s);
+  if(full){
+    s=latexText(s,blocks,store);
+    const paras=s.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+    s=paras.map(p=>/^\u0003\d+\u0004$/.test(p)?p:/^\u0001\d+\u0002$/.test(p)?p:`<p>${p.replace(/\s*\n\s*/g," ")}</p>`).join("");
+    s=s.replace(/\u0003(\d+)\u0004/g,(_,i)=>blocks[+i]);
+  } else {
+    const paras=s.replace(/\r/g,"").split(/\n[ \t]*\n/).filter(p=>p.trim());
+    s=paras.map(p=>{
+      p=p.replace(/^\n+|\n+$/g,"");
+      const lines=p.split("\n").map(l=>l.replace(/\s+$/,""));
+      const k=layoutKind(lines.map(l=>l.replace(/\u0001\d+\u0002/g,"xx")));
+      if(k==="pre"){let lead="";const prose=l=>l.length>40&&/^\S/.test(l)&&!/\S {3,}\S|[─━│⎧⎨⎩]/.test(l)&&/[a-z]{3,} [a-z]{2,} [a-z]{2,}/.test(l)&&!CODEKW.test(l)&&!/::|:=|->|=>|[{};]\s*$/.test(l);
+        while(lines.length>1&&prose(lines[0].replace(/\u0001\d+\u0002/g,"xx"))){lead+=`<p>${lines.shift().trim()}</p>`}
+        const ind=Math.min(...lines.filter(l=>l.trim()).map(l=>/^ */.exec(l)[0].length));return scripts(lead)+`<div class="pre">${scripts(lines.map(l=>l.slice(ind)).join("\n"),true)}</div>`}
+      if(k==="brk"&&!tex) return `<p class="brk">${scripts(lines.map(l=>l.trim()).join("\n"))}</p>`;
+      return `<p>${scripts(lines.map(l=>l.trim()).join(" "))}</p>`;
+    }).join("");
+  }
+  return fillMath(s,store);
+}
+
+/* Markdown for what occurs in the Claude-written text */
+function normQuoteMarks(s){return s}
+function mdInline(t,ctx){
+  const codes=[];
+  t=t.replace(/`([^`\n]+)`/g,(_,c)=>"\u0005"+(codes.push(c)-1)+"\u0006");
+  t=t.replace(/\]\][ \t]+(?=\[\[)/g,"]]; ");
+  t=esc(t);
+  const links=[];
+  const keep=h=>"\u0007"+(links.push(h)-1)+"\u0008";
+  t=t.replace(/\[\[([a-z0-9-]+)\]\]/g,(_,id)=>keep(ctx.link(id,ctx.inTable)));
+  t=t.replace(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g,(_,txt,u)=>keep(`<a href="${u}" target="_blank" rel="noopener">${txt}</a>`));
+  t=t.replace(/&lt;(https?:\/\/[^\s&]+)&gt;/g,(_,u)=>keep(`<a href="${u}" target="_blank" rel="noopener">${u}</a>`));
+  t=t.replace(/https?:\/\/[^\s<>"\u0007]+/g,u=>{const m=/[.,;:)\]'”’]+$/.exec(u);let tail="";if(m&&!(m[0].startsWith(")")&&u.includes("("))){tail=m[0];u=u.slice(0,-tail.length)}return keep(`<a href="${u}" target="_blank" rel="noopener">${u}</a>`)+tail});
+  const L="(^|[\\s(\\[“‘\"'/–—])", R="(?=$|[\\s.,;:!?)\\]’”\"'/–—-])";
+  t=t.replace(new RegExp(L+"\\*\\*(?![\\s*])([^*\\n]+?)(?<!\\s)\\*\\*"+R,"g"),"$1<strong>$2</strong>");
+  t=t.replace(new RegExp(L+"\\*(?![\\s*])([^*\\n]+?)(?<!\\s)\\*"+R,"g"),"$1<em>$2</em>");
+  t=scripts(t);
+  t=t.replace(/\u0007(\d+)\u0008/g,(_,i)=>links[+i]).replace(/\u0005(\d+)\u0006/g,(_,i)=>`<code>${esc(codes[+i])}</code>`);
+  return t;
+}
+function md(src,ctx){
+  const lines=src.replace(/\r/g,"").split("\n"); let i=0, out="";
+  const isTableSep=l=>/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l);
+  const cells=l=>{l=l.trim().replace(/^\|/,"").replace(/\|$/,"");const r=[];let cur="",inC=false;for(let k=0;k<l.length;k++){const ch=l[k];if(ch==="`")inC=!inC;if(ch==="\\"&&l[k+1]==="|"){cur+="|";k++;continue}if(ch==="|"&&!inC){r.push(cur);cur=""}else cur+=ch}r.push(cur);return r.map(c=>c.trim())};
+  const preLink=t=>scripts(esc(t),true).replace(/\[\[([a-z0-9-]+)\]\]/g,(_,id)=>ctx.link(id,true));
+  while(i<lines.length){
+    const l=lines[i];
+    if(!l.trim()){i++;continue}
+    let m;
+    if((m=/^(```|~~~)(\w*)\s*$/.exec(l))){const f=m[1];let j=i+1;const b=[];while(j<lines.length&&!lines[j].startsWith(f)){b.push(lines[j]);j++}out+=`<pre><code>${preLink(b.join("\n"))}</code></pre>`;i=j+1;continue}
+    if(/^( {4}|\t)/.test(l)){const b=[];while(i<lines.length&&(/^( {4}|\t)/.test(lines[i])||(!lines[i].trim()&&i+1<lines.length&&/^( {4}|\t)/.test(lines[i+1])))){b.push(lines[i].replace(/^( {4}|\t)/,""));i++}out+=`<pre><code>${preLink(b.join("\n"))}</code></pre>`;continue}
+    if((m=/^(#{1,4})\s+(.*)$/.exec(l))){const n=Math.min(4,m[1].length+1);out+=`<h${n}>${mdInline(m[2],ctx)}</h${n}>`;i++;continue}
+    if(/^\s*\|/.test(l)&&i+1<lines.length&&isTableSep(lines[i+1])){
+      const head=cells(l);i+=2;const rows=[];while(i<lines.length&&/^\s*\|/.test(lines[i])){rows.push(cells(lines[i]));i++}
+      const c2={...ctx,inTable:true};
+      out+=`<div class="tbl" tabindex="0" role="region" aria-label="Table"><table><thead><tr>${head.map(h=>`<th>${mdInline(h,c2)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${mdInline(c,c2)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;continue}
+    if((m=/^(\s*)([-*+]|\d+[.)])\s+/.exec(l))){
+      const ordered=/\d/.test(m[2]);const items=[];
+      while(i<lines.length){const x=/^(\s*)([-*+]|\d+[.)])\s+(.*)$/.exec(lines[i]);
+        if(x&&(/\d/.test(x[2])===ordered)){items.push(x[3]);i++;continue}
+        if(lines[i].trim()&&/^\s{2,}\S/.test(lines[i])&&items.length){items[items.length-1]+=" "+lines[i].trim();i++;continue}
+        break}
+      const start=ordered?parseInt(m[2]):1;
+      out+=ordered?`<ol${start!==1?` start="${start}"`:""}>`:"<ul>";out+=items.map(it=>`<li>${mdInline(it,ctx)}</li>`).join("");out+=ordered?"</ol>":"</ul>";continue}
+    const b=[];
+    while(i<lines.length&&lines[i].trim()&&!/^(```|~~~|#{1,4}\s|( {4}|\t))/.test(lines[i])&&!(/^\s*\|/.test(lines[i])&&i+1<lines.length&&isTableSep(lines[i+1]))&&!(b.length&&/^\s*([-*+]|\d+[.)])\s+/.test(lines[i]))){b.push(lines[i]);i++}
+    out+=`<p>${b.map(x=>mdInline(x.trim(),ctx)).join("<br>")}</p>`;
+  }
+  return out;
+}
+
+/* search normalisation: no accents, no symbols, Greek letters by name */
+const GREEK={α:"alpha",β:"beta",γ:"gamma",δ:"delta",ε:"epsilon",ϵ:"epsilon",ζ:"zeta",η:"eta",θ:"theta",ι:"iota",κ:"kappa",λ:"lambda",μ:"mu",ν:"nu",ξ:"xi",π:"pi",ρ:"rho",σ:"sigma",ς:"sigma",τ:"tau",υ:"upsilon",φ:"phi",ϕ:"phi",χ:"chi",ψ:"psi",ω:"omega",Γ:"gamma",Δ:"delta",Θ:"theta",Λ:"lambda",Ξ:"xi",Π:"pi",Σ:"sigma",Φ:"phi",Ψ:"psi",Ω:"omega"};
+const SPECIAL={ß:"ss",æ:"ae",Æ:"ae",ø:"o",Ø:"o",ł:"l",Ł:"l",œ:"oe",ı:"i","₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","⁰":"0","¹":"1","²":"2","³":"3"};
+function normChar(ch){
+  if(GREEK[ch]) return " "+GREEK[ch]+" ";
+  if(SPECIAL[ch]) return SPECIAL[ch];
+  const d=ch.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  return /^[a-z0-9]+$/.test(d)?d:" ";
+}
+function norm(s){
+  let o="";for(const ch of s){o+=normChar(ch)}
+  return " "+o.replace(/\s+/g," ").trim()+" ";
+}
+/* normalised text with a map back to offsets in the original, for snippets */
+function normMap(s){
+  let o=" ",map=[0];let prevSpace=true;
+  for(let k=0;k<s.length;){const cp=s.codePointAt(k),ch=String.fromCodePoint(cp);let n=normChar(ch);
+    for(const c of n){if(c===" "){if(!prevSpace){o+=" ";map.push(k);prevSpace=true}}else{o+=c;map.push(k);prevSpace=false}}
+    k+=ch.length}
+  o+=" ";map.push(s.length);return {s:o,map};
+}
+function texInline(t,ent){if(!ent.tex)return esc(t);const st=[];const s=esc(extractMath(t,ent.texfull,st));return fillMath(s,st)}
+
+/* Views. A status falls in one of four tones, shown by colour and by a glyph, never by colour alone. */
+const TONE={"built-in":"yes",definitional:"yes",theorem:"yes",proved:"yes",optional:"partly",encodable:"partly",axiom:"partly",believed:"partly",
+  independent:"neither",open:"neither",absent:"no",refuted:"no",fails:"no"};
+const GLYPH={yes:"✓",partly:"◐",neither:"○",no:"✗"};
+const tone=s=>TONE[s]||"neither";
+function chip(status,col,hl){const t=tone(status);
+  return `<span class="chip t-${t}${hl?" hl":""}"${col?` title="${esc(col)}: ${esc(status)}"`:""}>${col?`<b>${esc(col)}</b>`:""}<span class="gl" aria-hidden="true">${GLYPH[t]}</span>${esc(status)}</span>`}
+const SUPPORT={brain:["entry","Sourced to an entry of this reference"],web:["web","Sourced to a web page, not to an entry"],none:["unsourced","No source: marked unsourced by its author"]};
+function supMark(s){const [w,t]=SUPPORT[s]||SUPPORT.none;return `<span class="sup s-${esc(s)}" title="${t}">${w}</span>`}
+/* normalised text of a view from graph.json; title(id) names an entry for [[id]] */
+function prepView(v,title){
+  const un=s=>s.replace(/\[\[([a-z0-9-]+)\]\]/g,(_,i)=>title(i));
+  v.nt=norm(v.title); v.nqs=v.questions.map(q=>[q,norm(q)]);
+  for(const r of v.rows){r.nt=norm(r.title);r.nas=r.asks.map(a=>[a,norm(a)]);r.nab=norm(un(r.about))}
+}
+/* once views.json is in: cell text joins the search */
+function prepViewBody(v,b,title){
+  const un=s=>s.replace(/\[\[([a-z0-9-]+)\]\]/g,(_,i)=>title(i));
+  v.rows.forEach((r,i)=>{const br=b.rows[i];if(br&&br.id===r.id)r.nc=norm(un(br.cells.map(c=>c.text).join(" ")))});
+}
+/* rows of a view (and the view itself) that match a query. For rows, the words of a question ("does", "hold") and the names
+   of the columns are dropped, so "does Lean have univalence" finds the row Univalence; the columns named are returned in cols. */
+const STOP=new Set("does do did is are was be have has had hold holds held in on of the a an and or what which who how can could with without prove proves proved provable true support supports allow allows it its there than vs versus".split(" "));
+function viewHits(v,q){
+  const nq=norm(q).trim(); if(!nq) return [];
+  const all=nq.split(" "); let toks=all;
+  const has=s=>{for(const t of toks) if(!s.includes(" "+t)) return false; return true};
+  const out=[];
+  if(has(v.nt)) out.push({view:v,row:null,score:950});
+  else{const a=v.nqs.find(([,n])=>has(n)); if(a) out.push({view:v,row:null,score:650,why:a[0]})}
+  const cols=[],ctoks=new Set();
+  v.columns.forEach((c,i)=>{const ws=(norm(c.name)+norm(c.id)).trim().split(" ");ws.forEach(w=>ctoks.add(w));if(ws.some(w=>all.includes(w)))cols.push(i)});
+  const sig=all.filter(t=>!STOP.has(t)&&!ctoks.has(t)); if(sig.length) toks=sig;
+  for(const r of v.rows){let score=0,why=null;
+    if(has(r.nt)) score=1000+(r.nt.startsWith(" "+nq)?300:0)-r.title.length/10;
+    else{const a=r.nas.find(([,n])=>has(n));
+      if(a){score=800+(a[1].trim()===nq?200:0);why=a[0]}
+      else if(has(r.nab)) score=400;
+      else if(r.nc&&has(r.nc)) score=200}
+    if(score) out.push({view:v,row:r,score,why,cols})}
+  return out;
+}
+return {esc,md,mdInline,renderQuote,texInline,norm,normMap,MACROS,fixMath,extractMath,
+  TONE,GLYPH,tone,chip,supMark,prepView,prepViewBody,viewHits,
+  setKatex(f){katexRender=f}};
+})();
+if(typeof module!=="undefined") module.exports=Core;
+</script>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const {esc}=Core;
+const RELOUT={"variant-of":"Variant of","special-case-of":"Special case of","generalizes":"Generalizes","example-of":"Example of","contrasts-with":"Contrasts with","used-by":"Used by","formalizes":"Formalizes","same-as":"Same as"};
+const RELIN={"variant-of":"Variants","special-case-of":"Special cases","generalizes":"Generalized by","example-of":"Examples","contrasts-with":"Contrasts with","used-by":"Uses","formalizes":"Formalized by","same-as":"Same as"};
+const RELORDER=["Needs","Needed by","Same as","Variant of","Variants","Special case of","Special cases","Generalizes","Generalized by","Example of","Examples","Formalizes","Formalized by","Uses","Used by","Contrasts with","Mentions","Mentioned in"];
+const KINDS=["definition","theorem","rule","construction","remark","design-choice"];
+const KINDNAME={"design-choice":"design choice"};
+let GROUPS=[],GBY={},ENT=[],PAGES=[],VIEWS=[],BY={},BODY={},PBODY={},VBODY={},VCITE={},NB={},bodiesReady=false,katexReady=false;
+let state={q:"",g:"",k:"",active:-1,results:[],route:null,base:null};
+
+/* ---------- data ---------- */
+function loadJSON(p){return fetch(p).then(r=>{if(!r.ok)throw new Error(p+": "+r.status);return r.json()})}
+function short(g){return GBY[g].name.split(" ")[0]}
+function titleOf(id){const x=BY[id];return x?x.title:id}
+function link(id,bare){const x=BY[id];if(!x)return `<span class="bad">[[${esc(id)}]]</span>`;return `<a href="#${id}" class="xl" title="${esc(x.title)}">${esc(bare?id:x.title)}</a>`}
+const CTX={link}, TCTX={link,inTable:true};
+
+function buildNeighbours(){
+  for(const x of [...ENT,...PAGES,...VIEWS]) NB[x.id]={};
+  const add=(a,label,b)=>{(NB[a][label]=NB[a][label]||[]); if(!NB[a][label].includes(b)) NB[a][label].push(b)};
+  for(const e of ENT){
+    for(const r of e.requires){add(e.id,"Needs",r);add(r,"Needed by",e.id)}
+    for(const [rel,to] of e.links){add(e.id,RELOUT[rel]||rel,to);add(to,RELIN[rel]||rel,e.id)}
+  }
+  const typed=id=>{const s=new Set();for(const k in NB[id]) for(const y of NB[id][k]) s.add(y);return s};
+  for(const e of ENT){const t=typed(e.id);for(const m of e.mentions){if(!t.has(m))add(e.id,"Mentions",m);if(!typed(m).has(e.id))add(m,"Mentioned in",e.id)}}
+  for(const p of [...PAGES,...VIEWS]){for(const m of p.mentions){add(m,"Mentioned in",p.id);add(p.id,"Mentions",m)}}
+  for(const v of VIEWS) for(const r of v.rows) for(const id of r.cites) (VCITE[id]=VCITE[id]||[]).push({v,r});
+}
+
+/* ---------- search ---------- */
+function indexAll(){
+  for(const x of [...ENT,...PAGES]){
+    x.nt=Core.norm(x.title); x.ni=Core.norm(x.id);
+    x.na=(x.aliases||[]).map(a=>[a,Core.norm(a)]);
+    if(x.type==="page") x.na=x.questions.map(q=>[q,Core.norm(q)]);
+  }
+}
+function bodyText(x){
+  if(x.type==="page") return PBODY[x.id]||"";
+  const b=BODY[x.id]; if(!b) return "";
+  return b.quotes.join("\n\n")+"\n\n"+b.sections.map(s=>s[1]).join("\n\n");
+}
+function indexBodies(){for(const x of [...ENT,...PAGES]){x.raw=bodyText(x).replace(/\[\[([a-z0-9-]+)\]\]/g,(_,i)=>titleOf(i));x.nb=Core.norm(x.raw)}}
+function hasAll(s,toks){for(const t of toks) if(!s.includes(" "+t)) return false; return true}
+function search(q){
+  const nq=Core.norm(q).trim(); if(!nq) return null;
+  const toks=nq.split(" ");
+  const out=[];
+  for(const x of [...ENT,...PAGES]){
+    let score=0,why=null;
+    if(hasAll(x.nt,toks)){score=1000;if(x.nt.startsWith(" "+nq))score+=300;else if(x.nt.includes(" "+nq+" "))score+=150;score-=x.title.length/10}
+    else{
+      const a=x.na.find(([,n])=>hasAll(n,toks));
+      if(a){score=700;if(a[1].trim()===nq)score+=200;why={type:x.type==="page"?"question":"alias",text:a[0]}}
+      else if(hasAll(x.ni,toks)){score=500;why={type:"id",text:x.id}}
+      else if(x.nb&&hasAll(x.nb,toks)){let c=0,p=-1;const phrase=toks.length>1&&x.nb.includes(" "+nq);const lead=phrase?nq:toks[0];while((p=x.nb.indexOf(" "+lead,p+1))>=0&&c<50)c++;score=100+(phrase?60:0)+Math.min(c,50);why={type:"text",lead}}
+    }
+    if(score) out.push({x,score,why});
+  }
+  out.sort((a,b)=>b.score-a.score||a.x.title.localeCompare(b.x.title));
+  for(const r of out.slice(0,60)) if(r.why&&r.why.type==="text") r.why.text=snippet(r.x.raw,[r.why.lead]);
+  return out;
+}
+function snippet(raw,toks){
+  const {s,map}=Core.normMap(raw);
+  const p=s.indexOf(" "+toks[0]); if(p<0) return "";
+  const a=map[p+1], b=map[Math.min(map.length-1,p+1+toks[0].length)];
+  let st=Math.max(0,a-60), en=Math.min(raw.length,b+80);
+  let txt=raw.slice(st,en).replace(/\s+/g," ").replace(/\[\[([a-z0-9-]+)\]\]/g,(_,i)=>titleOf(i)).replace(/[*`#~]|\$/g,"");
+  const hitStart=a-st;
+  const pre=raw.slice(st,a).replace(/\s+/g," ").replace(/\[\[([a-z0-9-]+)\]\]/g,(_,i)=>titleOf(i)).replace(/[*`#~]|\$/g,"");
+  const hit=raw.slice(a,b).replace(/\s+/g," ");
+  const post=raw.slice(b,en).replace(/\s+/g," ").replace(/\[\[([a-z0-9-]+)\]\]/g,(_,i)=>titleOf(i)).replace(/[*`#~]|\$/g,"");
+  return {pre:(st>0?"… ":"")+pre,hit,post:post+(en<raw.length?" …":"")};
+}
+
+function dotClass(x){return x.type==="page"?"pg":x.type==="view"?"vw":"g-"+x.group}
+function strip(v,r,hl){return `<span class="strip">${v.columns.map((c,i)=>Core.chip(r.st[i],c.name,hl&&hl.includes(i))).join("")}</span>`}
+function viewSearch(q){const out=[];for(const v of VIEWS) out.push(...Core.viewHits(v,q));
+  out.sort((a,b)=>b.score-a.score||(a.row?a.row.title:a.view.title).localeCompare(b.row?b.row.title:b.view.title));return out.slice(0,8)}
+
+/* ---------- list ---------- */
+function matchesFilters(x){
+  if(state.g&&(x.type!=="entry"||x.group!==state.g)) return false;
+  if(state.k){ if(state.k==="page"||state.k==="view") return x.type===state.k; if(x.type!=="entry"||x.kind!==state.k) return false; }
+  return true;
+}
+let MATCH=null; // Set of ids that match, or null when nothing is filtered
+function renderList(){
+  const list=$("#list"); let h="";
+  const res=search(state.q);
+  const filtered=!!(state.q.trim()||state.g||state.k);
+  let items;
+  if(res){ items=res.filter(r=>matchesFilters(r.x)); }
+  else { items=[...ENT,...PAGES,...VIEWS].filter(matchesFilters).map(x=>({x})); }
+  // "Might answer this": rows of views that match, above everything else
+  const vh=res&&!state.g&&(!state.k||state.k==="view")?viewSearch(state.q):[];
+  const vid=r=>r.row?`${r.view.id}:${r.row.id}`:r.view.id;
+  state.results=[...vh.map(vid),...items.map(r=>r.x.id)];
+  MATCH=filtered?new Set([...state.results,...vh.map(r=>r.view.id)]):null;
+  const cur=state.route;
+  const vitem=(r,i)=>{const v=r.view,w=r.row,id=vid(r);
+    return `<li><a class="it vr${cur===id?" cur":""}${i===state.active?" act":""}" id="li-${esc(id)}" href="#${esc(id)}"><span class="dot vw" aria-hidden="true"></span><span class="t">${esc(w?w.title:v.title)}</span><span class="k">${w?`${esc(v.title)} · ${w.kind}`:`View · ${v.rows.length} rows, ${v.columns.length} columns`}</span>${r.why?`<span class="why">${w?"Also asked: ":""}${esc(r.why)}</span>`:""}${w?strip(v,w,r.cols):""}</a></li>`};
+  const item=(r,i)=>{const x=r.x;const isP=x.type!=="entry";
+    let why="";
+    if(r.why){ if(r.why.type==="text"&&r.why.text) why=`<span class="why">${esc(r.why.text.pre)}<mark>${esc(r.why.text.hit)}</mark>${esc(r.why.text.post)}</span>`;
+      else if(r.why.type!=="text") why=`<span class="why">${r.why.type==="alias"?"Also called: ":r.why.type==="id"?"Id: ":""}${esc(r.why.text)}</span>`; }
+    const k=x.type==="view"?`View · ${x.rows.length} rows, ${x.columns.length} columns`:isP?(x.kind==="explain"?"Explanation":"Comparison"):`${KINDNAME[x.kind]||x.kind} · ${short(x.group)}`;
+    return `<li><a class="it${cur===x.id?" cur":""}${i===state.active?" act":""}" id="li-${x.id}" href="#${x.id}"><span class="dot ${dotClass(x)}" aria-hidden="true"></span><span class="t">${esc(x.title)}</span><span class="k">${k}</span>${why}</a></li>`};
+  if(vh.length) h+=`<li class="gh vh"><span class="dot vw" style="margin-top:0" aria-hidden="true"></span>Might answer this <small>· rows of views</small></li>`+vh.map(vitem).join("")+(items.length?`<li class="vend" aria-hidden="true"></li>`:"");
+  if(!items.length&&!vh.length){
+    h=`<li class="empty">Nothing matches${state.q?` “${esc(state.q)}”`:""}${state.g||state.k?" with these filters. Try clearing the filters.":"."}${!bodiesReady&&state.q?" The full text is still loading.":""}</li>`;
+  } else if(res){ h+=items.map((r,i)=>item(r,i+vh.length)).join(""); }
+  else {
+    let last=null; let i=0;
+    for(const r of items){const key=r.x.type==="page"?r.x.kind:r.x.type==="view"?"view":r.x.group;
+      if(key!==last){last=key;const name=r.x.type==="page"?(key==="explain"?"Explanations":"Comparisons"):key==="view"?"Views":GBY[key].name;
+        h+=`<li class="gh" aria-hidden="false"><span class="dot ${dotClass(r.x)}" style="margin-top:0" aria-hidden="true"></span>${name}</li>`}
+      h+=item(r,i++)}
+  }
+  list.innerHTML=h;
+  const n=items.length;
+  $("#count").innerHTML=`<span>${filtered?`${n} of ${ENT.length+PAGES.length+VIEWS.length}${vh.length?`, ${vh.length} in views`:""}`:`${ENT.length} entries, ${PAGES.length} pages${VIEWS.length?`, ${VIEWS.length} ${VIEWS.length===1?"view":"views"}`:""}`}${state.q&&!bodiesReady?" · titles and names only so far":""}</span>${filtered?'<button type="button" id="clear">Clear</button>':""}`;
+  const c=$("#clear"); if(c) c.onclick=()=>{state.q="";state.g="";state.k="";$("#q").value="";$("#fg").value="";$("#fk").value="";state.active=-1;renderList();$("#q").focus()};
+  Maps.forEach(m=>m.draw());
+}
+function setActive(i){
+  const n=state.results.length; if(!n) return;
+  state.active=(i+n)%n;
+  document.querySelectorAll("#list a.act").forEach(a=>a.classList.remove("act"));
+  const a=document.getElementById("li-"+state.results[state.active]);
+  if(a){a.classList.add("act");a.scrollIntoView({block:"nearest"});$("#q").setAttribute("aria-activedescendant",a.id)}
+}
+
+/* ---------- views ---------- */
+let HOOD=null,HOODIN=false;
+function setHood(html,below){
+  const hood=HOOD||(HOOD=$("#hood"));
+  if(html==null){hood.hidden=true;hood.innerHTML="";$("#app").classList.remove("hood");if(hood.parentNode!==$("#app"))$("#app").insertBefore(hood,$("#tabs"));return}
+  HOODIN=!!below;hood.innerHTML=html;hood.hidden=false;$("#app").classList.toggle("hood",!HOODIN);placeHood();
+}
+function placeHood(){
+  const narrow=HOODIN||matchMedia("(max-width:1100px)").matches, hood=HOOD||(HOOD=$("#hood"));
+  if(narrow&&hood.parentNode!==$("#read")) $("#read").appendChild(hood);
+  if(!narrow&&hood.parentNode!==$("#app")) $("#app").insertBefore(hood,$("#tabs"));
+}
+function voice(t){return `<span class="voice">${t}</span>`}
+function ruleHeader(e){
+  const prem=e.requires.map(r=>`<span>${link(r)}</span>`).join("");
+  return `<div class="rule${e.requires.length?"":" axiom"}" role="group" aria-label="${e.requires.length?"Needs "+e.requires.map(titleOf).join("; ")+". ":"No prerequisites. "}${esc(KINDNAME[e.kind]||e.kind)}: ${esc(e.title)}">
+    <div class="prem">${prem}</div><span></span>
+    <div class="bar"></div><div class="rname">${esc(KINDNAME[e.kind]||e.kind)}</div>
+    <div class="concl"><h1>${esc(e.title)}</h1><span class="gname"><span class="dot g-${e.group}" style="width:7px;height:7px;margin:0 5px 1px 0;vertical-align:middle" aria-hidden="true"></span>${GBY[e.group].name} · ${esc(e.area)}</span></div><span></span>
+  </div>`;
+}
+function srcLink(e,page){
+  if(!e.url) return "";
+  const u=e.pdf&&page?`${e.url}#page=${page}`:e.url;
+  return `<a href="${esc(u)}" target="_blank" rel="noopener">${e.pdf&&page?"PDF page "+page:"Open the source"}</a>`;
+}
+function showEntry(e){
+  const b=BODY[e.id];
+  let h=`<div class="wrap view">${ruleHeader(e)}`;
+  if(e.aliases.length) h+=`<p class="aliases">Also: ${e.aliases.map(esc).join(" · ")}</p>`;
+  h+=inViews(e.id);
+  if(!b){ h+=`<p class="loading">Loading the text…</p></div>`; }
+  else{
+    const sec=Object.fromEntries(b.sections);
+    const body=(name,label)=>sec[name]!=null?`<section><h2>${name}${label?voice(label):""}</h2>${Core.md(sec[name],CTX)}</section>`:"";
+    h+=body("Idea","By Claude, not blind-checked, like Example and Compare");
+    h+=`<section class="src"><h2>Source${voice("Word for word from the source")}</h2>`;
+    b.quotes.forEach((q,i)=>{const pg=b.pages[i];h+=`<blockquote class="quote">${Core.renderQuote(q,e)}${pg?`<span class="qpage">${srcLink(e,pg)}</span>`:""}</blockquote>`});
+    h+=`<p class="cite">${esc(e.book)}, ${Core.texInline(e.section,e)}${e.pdf?"":` · ${srcLink(e)}`}${e.pdf&&e.url?` · <a href="${esc(e.url)}" target="_blank" rel="noopener">Whole PDF</a>`:""}</p></section>`;
+    h+=body("In house notation",e.checked?"Restated by Claude, blind-checked against the quote":"Restated by Claude; the blind check is out of date");
+    h+=body("Example"); h+=body("Compare");
+    for(const [k] of b.sections) if(!["Idea","In house notation","Example","Compare"].includes(k)) h+=body(k);
+  }
+  h+="</div>";
+  $("#read").innerHTML=h;
+  setHood(hoodHtml(e.id));
+  placeHood();
+}
+function showPage(p){
+  const b=PBODY[p.id];
+  let h=`<div class="wrap view"><p class="kindtag">${p.kind==="explain"?"Explanation":"Comparison"}</p><h1 style="font-size:24px;margin:0 0 10px">${esc(p.title)}</h1>`;
+  h+=`<h2 style="margin-top:12px">Answers${voice("Written by Claude, checked by other Claude agents")}</h2><ul class="qs">${p.questions.map(q=>`<li>${Core.mdInline(q,CTX)}</li>`).join("")}</ul>`;
+  h+=b==null?`<p class="loading">Loading the text…</p>`:Core.md(b,CTX);
+  h+="</div>";
+  $("#read").innerHTML=h;
+  setHood(hoodHtml(p.id));
+  placeHood();
+}
+/* ---------- views: one table of several systems, three ways of looking at it ---------- */
+const VMODES=[["table","Table"],["pair","Two theories"],["map","Map"]];
+let VMODE="table"; try{VMODE=localStorage.getItem("plbrain-viewmode")||"table"}catch(e){}
+const VS={}; // per view: what the controls are set to, for this visit
+function vstate(v){
+  if(!VS[v.id]){const ids=v.columns.map(c=>c.id),pick=(w,d)=>ids.includes(w)?w:ids[d]||ids[0];
+    VS[v.id]={hide:new Set(),group:"",kind:"",differ:false,open:new Set(),a:pick("lean",0),b:pick("rocq",1),theory:ids[0],node:null,agree:false,hit:null}}
+  return VS[v.id];
+}
+function inViews(id){
+  const hs=VCITE[id]; if(!hs||!hs.length) return "";
+  return `<aside class="inviews" aria-label="In views"><h2>In views${voice("Rows of a table that cite this entry")}</h2><ul>${hs.map(({v,r})=>`<li><a href="#${v.id}:${r.id}">${esc(r.title)}</a><span class="vname">${esc(v.title)}</span>${strip(v,r)}</li>`).join("")}</ul></aside>`;
+}
+const colIdx=(v,id)=>v.columns.findIndex(c=>c.id===id);
+function cellHtml(v,b,r,i,full){const c=b.rows.find(x=>x.id===r.id).cells[i];
+  return full?`<div class="vcell"><div class="ch"><b>${esc(v.columns[i].name)}</b>${Core.chip(c.status)}${Core.supMark(c.support)}</div>${Core.mdInline(c.text,CTX)}</div>`
+    :`${Core.chip(c.status)}${Core.supMark(c.support)}<div class="ct">${Core.mdInline(c.text,TCTX)}</div>`}
+function showView(v,row){
+  const b=VBODY[v.id], s=vstate(v);
+  let mode=row?"table":VMODE; if(mode==="map"&&!v.relations) mode="table"; if(!VMODES.some(m=>m[0]===mode)) mode="table";
+  const r0=row&&v.rows.find(r=>r.id===row);
+  if(r0){ // make sure the row is shown and open
+    const ci=v.columns.map((c,i)=>i).filter(i=>!s.hide.has(v.columns[i].id));
+    if(s.group&&s.group!==r0.group) s.group=""; if(s.kind&&s.kind!==r0.kind) s.kind="";
+    if(s.differ&&new Set(ci.map(i=>r0.st[i])).size<2) s.differ=false;
+    if(s.auto&&s.auto!==row) s.open.delete(s.auto); // a row opened by its address closes again when another address is opened
+    if(!s.open.has(row)) s.auto=row; s.open.add(row); s.hit=row;
+  } else s.hit=null;
+  const modes=VMODES.filter(m=>m[0]!=="map"||v.relations);
+  let h=`<div class="wrap wide view">
+    <div class="vtop"><p class="kindtag" style="margin:0">View · ${v.rows.length} rows, ${v.columns.length} columns</p>
+      <div class="seg" role="group" aria-label="Way of looking at the view">${modes.map(([m,n])=>`<button type="button" data-vmode="${m}" aria-pressed="${m===mode}">${n}</button>`).join("")}</div></div>
+    <h1 style="font-size:24px;margin:0 0 10px">${esc(v.title)}</h1>`;
+  if(row&&!r0) h+=`<p class="notfound">This view has no row called “${esc(row)}”.</p>`;
+  h+=`<h2 style="margin-top:12px">Answers${voice("Written by Claude, checked by other Claude agents")}</h2><ul class="qs">${v.questions.map(q=>`<li>${Core.mdInline(q,CTX)}</li>`).join("")}</ul>`;
+  if(!b){ h+=`<p class="loading">Loading the table…</p></div>`; $("#read").innerHTML=h; setHood(hoodHtml(v.id),true); return }
+  h+=`<details class="vintro"><summary>How to read this view, and what each column means</summary>${Core.md(b.intro,CTX)}<dl>${b.columns.map(c=>`<dt>${esc(c.name)}</dt><dd>${Core.mdInline(c.desc,CTX)}</dd>`).join("")}</dl></details>`;
+  h+=`<p class="vlegend"><span>Status:</span>${["yes","partly","neither","no"].map(t=>`<span class="chip t-${t}"><span class="gl" aria-hidden="true">${Core.GLYPH[t]}</span>${{yes:"holds, has it",partly:"partly, by axiom or option",neither:"independent or open",no:"fails, lacks it"}[t]}</span>`).join("")}
+    <span style="margin-left:6px">Source:</span>${Core.supMark("brain")} an entry ${Core.supMark("web")} a web page ${Core.supMark("none")} none</p>`;
+  h+=`<div id="vbody"></div></div>`;
+  $("#read").innerHTML=h;
+  $("#read").querySelectorAll("[data-vmode]").forEach(bt=>bt.onclick=()=>{
+    VMODE=bt.dataset.vmode; try{localStorage.setItem("plbrain-viewmode",VMODE)}catch(e){}
+    $("#read").querySelectorAll("[data-vmode]").forEach(x=>x.setAttribute("aria-pressed",x===bt));
+    if(state.route!==v.id){history.replaceState(null,"","#"+v.id);state.route=v.id;s.hit=null;document.title=`${v.title} · PL brain`}
+    drawMode(v,b,s,VMODE)});
+  drawMode(v,b,s,mode);
+  setHood(hoodHtml(v.id),true);
+}
+function drawMode(v,b,s,mode){
+  const el=$("#vbody"); if(!el) return;
+  if(mode==="pair") return drawPair(v,b,s,el);
+  if(mode==="map") return drawVMap(v,b,s,el);
+  const opt=(val,cur,name)=>`<option value="${esc(val)}"${val===cur?" selected":""}>${esc(name)}</option>`;
+  const kinds=[...new Set(v.rows.map(r=>r.kind))];
+  el.innerHTML=`<div class="vctl">
+    <fieldset><legend>Columns</legend>${v.columns.map(c=>`<label><input type="checkbox" data-col="${esc(c.id)}"${s.hide.has(c.id)?"":" checked"}>${esc(c.name)}</label>`).join("")}</fieldset>
+    <label>Group <select id="vf-g">${opt("",s.group,"All groups")}${v.groups.map(g=>opt(g,s.group,g)).join("")}</select></label>
+    <label>Kind <select id="vf-k">${opt("",s.kind,"All kinds")}${kinds.map(k=>opt(k,s.kind,k)).join("")}</select></label>
+    <label><input type="checkbox" id="vf-d"${s.differ?" checked":""}>Only rows where the shown columns differ</label></div>
+    <p class="vnote" id="vcount" aria-live="polite"></p><div id="vtab"></div>`;
+  el.querySelectorAll("[data-col]").forEach(x=>x.onchange=()=>{
+    if(!x.checked&&s.hide.size>=v.columns.length-1){x.checked=true;return}
+    x.checked?s.hide.delete(x.dataset.col):s.hide.add(x.dataset.col); drawTable(v,b,s)});
+  $("#vf-g").onchange=e=>{s.group=e.target.value;drawTable(v,b,s)};
+  $("#vf-k").onchange=e=>{s.kind=e.target.value;drawTable(v,b,s)};
+  $("#vf-d").onchange=e=>{s.differ=e.target.checked;drawTable(v,b,s)};
+  $("#vtab").addEventListener("click",e=>{
+    if(e.target.closest("a")) return;
+    const tr=e.target.closest("tr[data-row]"); if(!tr) return;
+    const id=tr.dataset.row, open=!tr.classList.contains("open");
+    tr.classList.toggle("open",open); open?s.open.add(id):s.open.delete(id);
+    tr.querySelector(".rbtn").setAttribute("aria-expanded",open)});
+  drawTable(v,b,s);
+}
+function drawTable(v,b,s){
+  const cols=v.columns.map((c,i)=>i).filter(i=>!s.hide.has(v.columns[i].id));
+  const rows=v.rows.filter(r=>(!s.group||r.group===s.group)&&(!s.kind||r.kind===s.kind)&&(!s.differ||new Set(cols.map(i=>r.st[i])).size>1));
+  $("#vcount").textContent=`Showing ${rows.length} of ${v.rows.length} rows and ${cols.length} of ${v.columns.length} columns. Choose a row or a cell to open it.`;
+  if(!rows.length){$("#vtab").innerHTML=`<p class="notfound">No row matches these filters.</p>`;return}
+  let h=`<div class="tbl vt" tabindex="0" role="region" aria-label="${esc(v.title)}: table"><table style="--nc:${cols.length}"><thead><tr><th scope="col">Row</th>${cols.map(i=>`<th scope="col">${esc(v.columns[i].name)}</th>`).join("")}</tr></thead><tbody>`;
+  for(const g of v.groups){const rs=rows.filter(r=>r.group===g); if(!rs.length) continue;
+    h+=`<tr class="vg"><th colspan="${cols.length+1}" scope="colgroup"><span>${esc(g)}</span></th></tr>`;
+    for(const r of rs){const open=s.open.has(r.id);
+      h+=`<tr id="vr-${esc(r.id)}" data-row="${esc(r.id)}" class="${open?"open":""}${s.hit===r.id?" hit":""}"><th scope="row"><button type="button" class="rbtn" aria-expanded="${open}"><span class="caret" aria-hidden="true">▶</span><span>${esc(r.title)}</span></button><span class="rkind">${esc(r.kind)}</span><p class="about">${Core.mdInline(r.about,CTX)}</p><a class="rlink" href="#${v.id}:${esc(r.id)}">Link to this row</a></th>${cols.map(i=>`<td>${cellHtml(v,b,r,i,false)}</td>`).join("")}</tr>`}}
+  $("#vtab").innerHTML=h+`</tbody></table></div>`;
+}
+function scrollToRow(id){
+  const tr=document.getElementById("vr-"+id); if(!tr) return;
+  tr.scrollIntoView({block:"start"}); const bt=tr.querySelector(".rbtn"), ae=document.activeElement;
+  if(bt&&(!ae||ae===document.body||$("#read").contains(ae))) bt.focus({preventScroll:true}); // leave the search box its focus
+}
+function drawPair(v,b,s,el){
+  const opt=(cur)=>v.columns.map(c=>`<option value="${esc(c.id)}"${c.id===cur?" selected":""}>${esc(c.name)}</option>`).join("");
+  const ia=colIdx(v,s.a), ib=colIdx(v,s.b);
+  const diff=v.rows.filter(r=>r.st[ia]!==r.st[ib]), same=v.rows.filter(r=>r.st[ia]===r.st[ib]);
+  let h=`<div class="vctl"><label>First <select id="vp-a">${opt(s.a)}</select></label><button type="button" class="btn" id="vp-swap" aria-label="Swap the two theories">⇄</button><label>Second <select id="vp-b">${opt(s.b)}</select></label></div>`;
+  if(ia===ib) h+=`<p class="notfound">Pick two different theories.</p>`;
+  else{
+    h+=`<p class="vnote">${v.columns[ia].name} and ${v.columns[ib].name} differ in ${diff.length} of ${v.rows.length} rows.</p>`;
+    for(const g of v.groups){const rs=diff.filter(r=>r.group===g); if(!rs.length) continue;
+      h+=`<h2 class="pgrp">${esc(g)}</h2>`+rs.map(r=>`<article class="prow" id="pr-${esc(r.id)}"><h3><a href="#${v.id}:${esc(r.id)}">${esc(r.title)}</a> <span class="voice" style="margin-left:4px">${esc(r.kind)}</span></h3><p class="about">${Core.mdInline(r.about,CTX)}</p><div class="two">${cellHtml(v,b,r,ia,true)}${cellHtml(v,b,r,ib,true)}</div></article>`).join("")}
+    if(same.length) h+=`<p style="margin-top:14px"><button type="button" class="btn" id="vp-agree" aria-expanded="${s.agree}" aria-controls="vp-agreelist">${s.agree?"Hide":"Show"} the ${same.length} ${same.length===1?"row":"rows"} where they agree</button></p>
+      <ul class="agree" id="vp-agreelist"${s.agree?"":" hidden"}>${same.map(r=>`<li><a href="#${v.id}:${esc(r.id)}">${esc(r.title)}</a> ${Core.chip(r.st[ia])}</li>`).join("")}</ul>`;
+  }
+  el.innerHTML=h;
+  $("#vp-a").onchange=e=>{s.a=e.target.value;drawPair(v,b,s,el);$("#vp-a").focus()};
+  $("#vp-b").onchange=e=>{s.b=e.target.value;drawPair(v,b,s,el);$("#vp-b").focus()};
+  $("#vp-swap").onclick=()=>{[s.a,s.b]=[s.b,s.a];drawPair(v,b,s,el);$("#vp-swap").focus()};
+  const ag=$("#vp-agree"); if(ag) ag.onclick=()=>{s.agree=!s.agree;ag.setAttribute("aria-expanded",s.agree);ag.textContent=`${s.agree?"Hide":"Show"} the ${same.length} ${same.length===1?"row":"rows"} where they agree`;$("#vp-agreelist").hidden=!s.agree};
+}
+/* the Relations section as a small graph: rows are boxes, implies is an arrow, contradicts a dashed line with ✗ */
+function drawVMap(v,b,s,el){
+  if(typeof d3==="undefined"){el.innerHTML=`<p class="loading">The map needs d3, which has not loaded yet.</p>`;return}
+  const ti=Math.max(0,colIdx(v,s.theory)), narrow=el.clientWidth<560, RW=narrow?140:156, RH=54;
+  const byId=Object.fromEntries(v.rows.map(r=>[r.id,r]));
+  const nodes=[],ix={},links=[];
+  const node=id=>{if(ix[id]==null){ix[id]=nodes.length;nodes.push({id,row:byId[id]})}return ix[id]};
+  b.relations.forEach((x,k)=>{
+    const R=node(x.right);
+    if(x.left.length===1) links.push({source:node(x.left[0]),target:R,verb:x.verb,k});
+    else{const j=nodes.length;nodes.push({id:"+"+k,join:true});links.push({source:node(x.left[0]),target:j,verb:"join",k},{source:node(x.left[1]),target:j,verb:"join",k},{source:j,target:R,verb:x.verb,k})}});
+  nodes.forEach((n,i)=>{const a=2*Math.PI*i/nodes.length;n.x=220*Math.cos(a);n.y=160*Math.sin(a)});
+  if(narrow){ // a phone: two columns, boxes in the order the relations name them, a join halfway between its rows
+    let k=0; for(const n of nodes) if(!n.join){n.x=k%2?76:-76;n.y=k*72;k++}
+    for(const l of links) if(nodes[l.target].join){const j=nodes[l.target];j.n=(j.n||0)+1;j.y=((j.y||0)*(j.n-1)+nodes[l.source].y)/j.n;j.x=0}
+  } else d3.forceSimulation(nodes).force("link",d3.forceLink(links).distance(l=>l.verb==="join"?100:230).strength(.5))
+    .force("charge",d3.forceManyBody().strength(n=>n.join?-150:-800)).force("collide",d3.forceCollide(n=>n.join?16:RW*0.7).iterations(3))
+    .force("x",d3.forceX(0).strength(.05)).force("y",d3.forceY(0).strength(.1)).stop().tick(400);
+  const x0=d3.min(nodes,n=>n.x)-RW/2-16,x1=d3.max(nodes,n=>n.x)+RW/2+16,y0=d3.min(nodes,n=>n.y)-RH/2-16,y1=d3.max(nodes,n=>n.y)+RH/2+16;
+  const clip=(a,c)=>{if(c.join)return [c.x,c.y];const dx=a.x-c.x,dy=a.y-c.y;if(!dx&&!dy)return [c.x,c.y];const t=Math.min((RW/2+3)/Math.abs(dx||1e-9),(RH/2+3)/Math.abs(dy||1e-9));return [c.x+dx*t,c.y+dy*t]};
+  let svg="";
+  for(const l of links){const a=nodes[l.source.index??l.source],c=nodes[l.target.index??l.target];const p=clip(c,a),q=clip(a,c);
+    svg+=`<line class="edge ${l.verb==="contradicts"?"con":l.verb==="join"?"join":"imp"}" x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"${l.verb==="implies"?` marker-end="url(#vm-arrow)"`:""}/>`;
+    if(l.verb==="contradicts"){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;svg+=`<g class="xmark" aria-hidden="true"><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="8"/><text x="${mx.toFixed(1)}" y="${(my+4).toFixed(1)}" text-anchor="middle">✗</text></g>`}}
+  const lines=t=>{const w=t.split(" "),out=[""];for(const x of w){const c=out[out.length-1];if((c+" "+x).trim().length<=(narrow?20:23))out[out.length-1]=(c+" "+x).trim();else out.push(x)}
+    if(out.length>2){out.length=2;out[1]=out[1].slice(0,21)+"…"}return out};
+  for(const n of nodes){
+    if(n.join){svg+=`<circle class="jn" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="5"><title>Both rows together</title></circle>`;continue}
+    const r=n.row,st=r.st[ti],t=Core.tone(st),L=lines(r.title);
+    svg+=`<g class="mn t-${t}" tabindex="0" role="button" data-row="${esc(r.id)}" aria-pressed="${s.node===r.id}" aria-label="${esc(r.title)}: ${esc(v.columns[ti].name)} ${esc(st)}" transform="translate(${n.x.toFixed(1)},${n.y.toFixed(1)})"><title>${esc(r.title)}</title>
+      <rect class="ring" x="${-RW/2-4}" y="${-RH/2-4}" width="${RW+8}" height="${RH+8}" rx="10"/><rect class="under" x="${-RW/2}" y="${-RH/2}" width="${RW}" height="${RH}" rx="7"/><rect class="box" x="${-RW/2}" y="${-RH/2}" width="${RW}" height="${RH}" rx="7"/>
+      ${L.map((x,i)=>`<text class="t1" text-anchor="middle" y="${(L.length===1?-5:-13)+i*15}">${esc(x)}</text>`).join("")}<text class="t2" text-anchor="middle" y="${L.length===1?14:20}">${Core.GLYPH[t]} ${esc(st)}</text></g>`}
+  const W=Math.ceil(x1-x0),H=Math.ceil(y1-y0);
+  el.innerHTML=`<div class="vctl"><label>Theory <select id="vm-t">${v.columns.map((c,i)=>`<option value="${esc(c.id)}"${i===ti?" selected":""}>${esc(c.name)}</option>`).join("")}</select></label>
+    <span>→ implies · <span style="color:var(--t-no)">- - ✗ - -</span> contradicts · ● joins two rows that together contradict a third</span></div>
+    <div class="vmapw"><svg width="${W}" height="${H}" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${W} ${H}" role="group" aria-label="Relations between rows, with each row's status in ${esc(v.columns[ti].name)}">
+    <defs><marker id="vm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="arrow" d="M0,0L10,5L0,10z"/></marker></defs>${svg}</svg></div>
+    <div class="vsel" id="vm-sel" aria-live="polite"></div>`;
+  $("#vm-t").onchange=e=>{s.theory=e.target.value;drawVMap(v,b,s,el);$("#vm-t").focus()};
+  const pick=id=>{s.node=id;el.querySelectorAll(".mn").forEach(g=>g.setAttribute("aria-pressed",g.dataset.row===id));showSel()};
+  el.querySelectorAll(".mn").forEach(g=>{g.onclick=()=>pick(g.dataset.row);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(g.dataset.row)}}});
+  const showSel=()=>{const box=$("#vm-sel"),r=byId[s.node];
+    if(!r){box.innerHTML=`<p class="vnote">Choose a row (click, or Tab to it and press Enter) to see every theory's cell and the relations it takes part in.</p>`;return}
+    const rel=b.relations.filter(x=>x.left.includes(r.id)||x.right===r.id);
+    box.innerHTML=`<h3><a href="#${v.id}:${esc(r.id)}">${esc(r.title)}</a> <span class="voice">${esc(r.kind)}</span></h3><p class="meta">${Core.mdInline(r.about,CTX)}</p>
+      <div class="cells">${v.columns.map((c,i)=>cellHtml(v,b,r,i,true)).join("")}</div>
+      <h4>Relations</h4><ul>${rel.map(x=>`<li><strong>${x.left.map(y=>esc(byId[y].title)).join(" together with ")}</strong> ${x.verb} <strong>${esc(byId[x.right].title)}</strong>: ${Core.mdInline(x.text,CTX)} ${Core.supMark(x.support)}</li>`).join("")}</ul>`};
+  showSel();
+}
+function hoodHtml(id){
+  const nb=NB[id]; const rels=RELORDER.filter(k=>nb[k]&&nb[k].length);
+  const extra=Object.keys(nb).filter(k=>!RELORDER.includes(k)); rels.push(...extra);
+  if(!rels.length) return `<h2>Linked entries</h2><p class="meta">Nothing links here yet.</p>`;
+  let h=`<h2>Neighbourhood</h2>`+hoodGraph(id);
+  for(const k of rels){
+    const ids=nb[k].slice().sort((a,b)=>titleOf(a).localeCompare(titleOf(b)));
+    h+=`<div class="rel"><h3>${k} <span style="font-weight:400">(${ids.length})</span></h3><ul>${ids.map(y=>{const x=BY[y];return `<li><span class="dot ${dotClass(x)}" aria-hidden="true"></span><span>${link(y)} <span class="voice" style="margin:0">${x.type==="entry"?short(x.group):x.type==="view"?"view":x.kind==="explain"?"explanation":"comparison"}</span></span></li>`}).join("")}</ul></div>`;
+  }
+  return h;
+}
+function hoodGraph(id){
+  const nb=NB[id]; const typed=new Set(),ment=new Set();
+  for(const k in nb) for(const y of nb[k]) (k==="Mentions"||k==="Mentioned in"?ment:typed).add(y);
+  let ns=[...typed]; if(ns.length<3) for(const y of ment){if(!typed.has(y))ns.push(y)}
+  ns=ns.filter(y=>BY[y]).slice(0,28);
+  if(!ns.length) return "";
+  const lab=ns.length<=10;
+  const W=268,H=lab?240:200,cx=W/2,cy=H/2,R=lab?78:H/2-16;
+  let lines="",nodes="";
+  ns.forEach((y,i)=>{const a=-Math.PI/2+2*Math.PI*i/ns.length+(ns.length===2?Math.PI/2:0);const x=cx+R*Math.cos(a),yy=cy+R*Math.sin(a)*(lab?0.82:1);const n=BY[y];
+    lines+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${yy.toFixed(1)}"/>`;
+    const fill=n.type!=="entry"?"var(--ink-2)":`var(--g-${n.group})`;
+    const shape=n.type==="page"?`<rect x="${(x-4.5).toFixed(1)}" y="${(yy-4.5).toFixed(1)}" width="9" height="9" transform="rotate(45 ${x.toFixed(1)} ${yy.toFixed(1)})" fill="${fill}"/>`:n.type==="view"?`<rect x="${(x-4.5).toFixed(1)}" y="${(yy-4.5).toFixed(1)}" width="9" height="9" fill="${fill}"/>`:`<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="5.5" fill="${fill}"/>`;
+    let t=n.title.replace(/[:,(].*$/,"");if(t.length>14)t=t.slice(0,13)+"…";
+    const up=Math.sin(a)<-0.2, ty=up?yy-10:yy+17, tx=Math.max(40,Math.min(W-40,x)), anchor="middle";
+    nodes+=`<a href="#${y}" aria-label="${esc(n.title)}"><title>${esc(n.title)}</title>${shape}${lab?`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}">${esc(t)}</text>`:""}</a>`;
+  });
+  const me=BY[id];
+  const c=me.type==="page"?`<rect x="${cx-7}" y="${cy-7}" width="14" height="14" transform="rotate(45 ${cx} ${cy})" fill="var(--ink)"/>`:me.type==="view"?`<rect x="${cx-7}" y="${cy-7}" width="14" height="14" fill="var(--ink)"/>`:`<circle cx="${cx}" cy="${cy}" r="8" fill="var(--g-${me.group})" stroke="var(--ink)" stroke-width="1.5"/>`;
+  return `<svg class="hg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Small graph of ${ns.length} directly linked entries">${lines}${nodes}<g class="c">${c}</g></svg>`;
+}
+function showStart(){
+  const ex=PAGES.filter(p=>p.kind==="explain"),cm=PAGES.filter(p=>p.kind==="compare");
+  const vcard=v=>`<div class="card"><h3><a href="#${v.id}">${esc(v.title)}</a></h3><ul>${v.questions.slice(0,2).map(q=>`<li><a href="#${v.id}">${esc(q)}</a></li>`).join("")}</ul><p>${v.rows.length} rows · ${v.columns.length} columns: ${v.columns.map(c=>esc(c.name)).join(", ")}</p></div>`;
+  const card=p=>`<div class="card"><h3><a href="#${p.id}">${esc(p.title)}</a></h3><ul>${p.questions.slice(0,2).map(q=>`<li><a href="#${p.id}">${Core.mdInline(q,{link:(i)=>esc(i)})}</a></li>`).join("")}</ul></div>`;
+  $("#read").innerHTML=`<div class="wrap view">
+    <p class="lede">A sourced reference on type theory, programming languages and the theory of databases: ${ENT.length} entries, each a passage from a book or paper with a restatement, plus ${ex.length} explanations and ${cm.length} comparisons that tie them together${VIEWS.length?`, and ${VIEWS.length===1?"a view, a table":`${VIEWS.length} views, tables`} of how systems differ`:""}.</p>
+    ${VIEWS.length?`<h2 style="margin-top:8px">Views${voice("Tables: does X hold in, does Y have")}</h2><div class="cards vcards">${VIEWS.map(vcard).join("")}</div>`:""}
+    <h2${VIEWS.length?"":` style="margin-top:8px"`}>Explanations</h2><div class="cards">${ex.map(card).join("")}</div>
+    <h2>Comparisons of Lean, Rocq, Agda and SQL</h2><div class="cards">${cm.map(card).join("")}</div>
+    <h2>Map <a href="#map" style="font-size:14px;font-weight:400;margin-left:8px">Open the full map</a></h2>
+    <div class="minimap" id="minimap"></div>
+    <p class="meta">Dots are entries, coloured by group; diamonds are explanation and comparison pages; squares are views. Lines are prerequisites and typed links.</p>
+  </div>`;
+  setHood(null);
+  mountMap($("#minimap"),true);
+}
+function showMap(){
+  $("#read").innerHTML=`<div class="mapv" id="bigmap"></div>`;
+  $("#read").classList.add("mapmode");
+  setHood(null);
+  mountMap($("#bigmap"),false);
+}
+function showMissing(h){
+  $("#read").innerHTML=`<div class="wrap view"><h1 style="font-size:22px">No entry called “${esc(h)}”</h1><p class="notfound">The link may be old. <a href="#">Go to the start</a> or search on the left.</p></div>`;
+  setHood(null);
+}
+function route(to){ // to: an address to draw without changing the URL (for the check in README.md); else the URL's
+  const h=typeof to==="string"?to:decodeURIComponent(location.hash.replace(/^#/,""));
+  Maps.forEach(m=>m.destroy()); Maps.length=0;
+  $("#read").classList.remove("mapmode");
+  // #view-<name>:<row-id> is one row of a view
+  const ci=h.indexOf(":"), vb=ci>0&&BY[h.slice(0,ci)]&&BY[h.slice(0,ci)].type==="view"?h.slice(0,ci):null, row=vb?h.slice(ci+1):null;
+  const base=vb||h;
+  state.route=h||null; state.base=base||null;
+  if(!h) showStart(); else if(h==="map") showMap(); else if(BY[base]) ({page:showPage,view:showView,entry:showEntry})[BY[base].type](BY[base],row); else showMissing(h);
+  $("#read").scrollTop=0;
+  if(row) requestAnimationFrame(()=>scrollToRow(row));
+  const t=h==="map"?"map":"read"; setTab(t);
+  const vr=row&&BY[base].rows.find(r=>r.id===row);
+  document.title=vr?`${vr.title} · ${BY[base].title} · PL brain`:h&&BY[base]?`${BY[base].title} · PL brain`:h==="map"?"Map · PL brain":"PL brain";
+  document.querySelectorAll("#list a.cur").forEach(a=>a.classList.remove("cur"));
+  const li=h&&document.getElementById("li-"+h); if(li){li.classList.add("cur");li.scrollIntoView({block:"nearest"})}
+}
+function setTab(t){
+  $("#app").dataset.tab=t==="find"?"find":"read";
+  for(const n of ["find","read","map"]){const b=$("#tab-"+n);if(n===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
+}
+
+/* ---------- map ---------- */
+const Maps=[];
+let LAYOUT=null;
+function computeLayout(){
+  if(LAYOUT) return LAYOUT;
+  const nodes=[],idx={};
+  const G=GROUPS.map(g=>g.id), R=270;
+  const center=g=>{const i=G.indexOf(g),a=-Math.PI/2+i*2*Math.PI/G.length;return [R*Math.cos(a),R*Math.sin(a)]};
+  ENT.forEach((e,i)=>{const [cx,cy]=center(e.group);const k=nodes.filter(n=>n.g===e.group).length;const r=6*Math.sqrt(k+.5),a=k*2.39996;
+    idx[e.id]=nodes.length;nodes.push({id:e.id,g:e.group,page:false,x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),gx:cx,gy:cy})});
+  [...PAGES,...VIEWS].forEach((p,i)=>{let sx=0,sy=0;for(const m of p.mentions){const [cx,cy]=center(BY[m].group);sx+=cx;sy+=cy}const n=p.mentions.length||1;
+    idx[p.id]=nodes.length;nodes.push({id:p.id,page:true,view:p.type==="view",x:sx/n*0.7+((i*37)%23-11),y:sy/n*0.7+((i*53)%19-9),gx:0,gy:0})});
+  const base=[],ment=[],seen=new Set();
+  const key=(a,b)=>a<b?a+"|"+b:b+"|"+a;
+  for(const e of ENT){for(const r of e.requires){const k=key(e.id,r);if(!seen.has(k)){seen.add(k);base.push({source:idx[e.id],target:idx[r],t:"req"})}}
+    for(const [,to] of e.links){const k=key(e.id,to);if(!seen.has(k)){seen.add(k);base.push({source:idx[e.id],target:idx[to],t:"link"})}}}
+  for(const e of ENT) for(const m of e.mentions){const k=key(e.id,m);if(!seen.has(k)){seen.add(k);ment.push({source:idx[e.id],target:idx[m],t:"men"})}}
+  for(const p of [...PAGES,...VIEWS]) for(const m of p.mentions){const k=key(p.id,m);if(!seen.has(k)){seen.add(k);ment.push({source:idx[p.id],target:idx[m],t:"page"})}}
+  const same=l=>{const a=nodes[l.source],b=nodes[l.target];return a.g&&a.g===b.g};
+  const links=[...base,...ment].map(l=>({...l,same:same(l)}));
+  const sim=d3.forceSimulation(nodes)
+    .force("link",d3.forceLink(links).distance(l=>l.t==="page"?60:l.t==="men"?40:24).strength(l=>l.t==="page"?0.06:l.t==="men"?(l.same?0.03:0.004):(l.same?0.3:0.03)))
+    .force("charge",d3.forceManyBody().strength(n=>n.page?-40:-22).distanceMax(160))
+    .force("x",d3.forceX(n=>n.gx).strength(n=>n.page?0:0.16))
+    .force("y",d3.forceY(n=>n.gy).strength(n=>n.page?0:0.16))
+    .force("collide",d3.forceCollide(n=>n.page?8:5).iterations(2))
+    .stop();
+  for(let i=0;i<420;i++) sim.tick();
+  const deg=new Array(nodes.length).fill(0);
+  for(const l of base){deg[l.source]++;deg[l.target]++}
+  for(const l of ment){deg[l.source]+=0.35;deg[l.target]+=0.35}
+  nodes.forEach((n,i)=>{n.deg=deg[i];n.i=i});
+  const adj=nodes.map(()=>({base:[],ment:[]}));
+  for(const l of base){adj[l.source].base.push(l.target);adj[l.target].base.push(l.source)}
+  for(const l of ment){adj[l.source].ment.push(l.target);adj[l.target].ment.push(l.source)}
+  const gc={};
+  for(const g of G){const ns=nodes.filter(n=>n.g===g);const mx=d3.mean(ns,n=>n.x),my=d3.mean(ns,n=>n.y);
+    const len=Math.hypot(mx,my)||1,ux=mx/len,uy=my/len;const reach=d3.max(ns,n=>(n.x-mx)*ux+(n.y-my)*uy);
+    gc[g]={x:mx+ux*(reach+16),y:my+uy*(reach+16),ux,uy}}
+  const order=nodes.slice().sort((a,b)=>b.deg-a.deg);
+  LAYOUT={nodes,idx,base,ment,adj,gc,order};
+  return LAYOUT;
+}
+let TOK={};
+function readTokens(){const cs=getComputedStyle(document.documentElement);const g=n=>cs.getPropertyValue(n).trim();
+  TOK={ink:g("--ink"),ink2:g("--ink-2"),ink3:g("--ink-3"),edge:g("--edge"),hi:g("--edge-hi"),halo:g("--halo"),paper:g("--card"),accent:g("--accent"),sans:g("--sans")};
+  for(const x of GROUPS) TOK[x.id]=g("--g-"+x.id);}
+function shortTitle(t){t=t.replace(/\s*[:(].*$/,"");return t.length>34?t.slice(0,33)+"…":t}
+function mountMap(el,mini){
+  if(typeof d3==="undefined"){el.innerHTML=`<p class="loading" style="padding:16px">The map needs d3, which has not loaded.</p>`;return}
+  const L=computeLayout();
+  const m=new MapView(el,L,mini); Maps.push(m);
+}
+class MapView{
+  constructor(el,L,mini){
+    this.el=el;this.L=L;this.mini=mini;this.showMent=false;this.hover=-1;this.sel=-1;this.t={k:1,x:0,y:0};this.userMoved=false;
+    const uid=mini?"mini":"full";
+    el.insertAdjacentHTML("beforeend",`<canvas aria-label="Map of all entries. Use the list to reach the same entries by keyboard." role="img"></canvas>
+      <div class="mapctl"><div class="row"><button class="btn" type="button" id="${uid}-zin" aria-label="Zoom in">+</button><button class="btn" type="button" id="${uid}-zout" aria-label="Zoom out">−</button><button class="btn" type="button" id="${uid}-fit" aria-label="Fit the whole map">Fit</button></div>
+      ${mini?"":`<label for="${uid}-men"><input type="checkbox" id="${uid}-men"> Text mentions</label>`}</div>
+      <div class="maptip" hidden></div>${mini?"":`<div class="maphint">Dots are entries, diamonds explanation and comparison pages, squares views. ${matchMedia("(pointer:coarse)").matches?"Tap a shape to see it, tap again to open. Pinch to zoom.":"Hover a shape to see it, click to open. Drag to pan, scroll to zoom."}</div>`}`);
+    this.c=el.querySelector("canvas");this.tip=el.querySelector(".maptip");
+    el.querySelector(`#${uid}-zin`).onclick=()=>this.zoomBy(1.4);
+    el.querySelector(`#${uid}-zout`).onclick=()=>this.zoomBy(1/1.4);
+    el.querySelector(`#${uid}-fit`).onclick=()=>{this.userMoved=false;this.fit();this.draw()};
+    const men=el.querySelector(`#${uid}-men`); if(men){men.checked=this.showMent; men.onchange=()=>{this.showMent=men.checked;this.draw()}}
+    this.ro=new ResizeObserver(()=>this.resize());this.ro.observe(el);
+    this.bind();this.resize();
+  }
+  destroy(){this.ro.disconnect()}
+  resize(){const r=this.el.getBoundingClientRect();if(!r.width||!r.height)return;const d=window.devicePixelRatio||1;
+    this.w=r.width;this.h=r.height;this.c.width=Math.round(r.width*d);this.c.height=Math.round(r.height*d);this.dpr=d;
+    const rot=this.h>this.w*1.25; if(rot!==this.rot){this.rot=rot;this.userMoved=false}
+    if(!this.userMoved)this.fit();this.draw()}
+  wx(p){return this.rot?-p.y:p.x} wy(p){return this.rot?p.x:p.y}
+  fit(){const ns=this.L.nodes;const xs=ns.map(n=>this.wx(n)),ys=ns.map(n=>this.wy(n));
+    let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    for(const g in this.L.gc){const p=this.L.gc[g];y0=Math.min(y0,this.wy(p)-14);y1=Math.max(y1,this.wy(p)+14)}
+    const pad=this.mini?14:28;const k=Math.min((this.w-2*pad)/(x1-x0),(this.h-2*pad)/(y1-y0));
+    this.t={k,x:this.w/2-k*(x0+x1)/2,y:this.h/2-k*(y0+y1)/2};this.k0=k}
+  zoomBy(f,cx=this.w/2,cy=this.h/2){const t=this.t;const nk=Math.max(this.k0*0.5,Math.min(this.k0*14,t.k*f));f=nk/t.k;
+    t.x=cx-(cx-t.x)*f;t.y=cy-(cy-t.y)*f;t.k=nk;this.userMoved=true;this.draw()}
+  sx(n){return this.t.x+this.t.k*this.wx(n)} sy(n){return this.t.y+this.t.k*this.wy(n)}
+  pick(px,py,rad){let best=-1,bd=rad*rad;for(const n of this.L.nodes){const dx=this.sx(n)-px,dy=this.sy(n)-py,d=dx*dx+dy*dy;if(d<bd){bd=d;best=n.i}}return best}
+  bind(){
+    const c=this.c, P=new Map(); let start=null, moved=false, pinch=null;
+    const pos=e=>{const r=c.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+    c.addEventListener("pointerdown",e=>{try{c.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,pos(e));moved=false;
+      if(P.size===1)start={p:pos(e),t:{...this.t}};
+      if(P.size===2){const [a,b]=[...P.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),k:this.t.k,mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2,t:{...this.t}}}});
+    c.addEventListener("pointermove",e=>{const p=pos(e);
+      if(P.has(e.pointerId)){P.set(e.pointerId,p);
+        if(P.size===2&&pinch){const [a,b]=[...P.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+          const nk=Math.max(this.k0*0.5,Math.min(this.k0*14,pinch.k*d/pinch.d)),f=nk/pinch.t.k;
+          this.t={k:nk,x:mx-(pinch.mx-pinch.t.x)*f,y:my-(pinch.my-pinch.t.y)*f};moved=true;this.userMoved=true;this.draw();return}
+        if(P.size===1&&start){const dx=p[0]-start.p[0],dy=p[1]-start.p[1];if(moved||Math.hypot(dx,dy)>5){moved=true;c.classList.add("drag");this.t={...start.t,x:start.t.x+dx,y:start.t.y+dy};this.userMoved=true;this.draw();return}}}
+      if(e.pointerType==="mouse"&&!P.size){const i=this.pick(p[0],p[1],12);if(i!==this.hover){this.hover=i;c.classList.toggle("onnode",i>=0);this.showTip(i,false);this.draw()}}});
+    const end=e=>{const p=pos(e);const had=P.has(e.pointerId);P.delete(e.pointerId);c.classList.remove("drag");if(P.size<2)pinch=null;
+      if(had&&!moved&&P.size===0&&e.type==="pointerup"){const touch=e.pointerType!=="mouse";const i=this.pick(p[0],p[1],touch?22:12);
+        if(i<0){this.sel=-1;this.hover=-1;this.showTip(-1);this.draw();return}
+        if(touch&&this.sel!==i){this.sel=i;this.hover=i;this.showTip(i,true);this.draw();return}
+        location.hash="#"+this.L.nodes[i].id}
+      if(P.size===0)start=null};
+    c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end);
+    c.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&this.hover>=0&&!P.size){this.hover=-1;this.showTip(-1);c.classList.remove("onnode");this.draw()}});
+    if(!this.mini) c.addEventListener("wheel",e=>{e.preventDefault();const p=pos(e);this.zoomBy(Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0022)),p[0],p[1])},{passive:false});
+  }
+  showTip(i,touch){const tip=this.tip;if(i<0){tip.hidden=true;return}const n=this.L.nodes[i],x=BY[n.id];
+    tip.innerHTML=`${esc(x.title)}<small>${x.type==="view"?`View · ${x.rows.length} rows`:x.type==="page"?(x.kind==="explain"?"Explanation":"Comparison"):`${KINDNAME[x.kind]||x.kind} · ${GBY[x.group].name}`}${touch?" · tap again to open":""}</small>`;
+    tip.hidden=false;const px=this.sx(n),py=this.sy(n);const tw=tip.offsetWidth,th=tip.offsetHeight;
+    let lx=px+12,ly=py+12;if(lx+tw>this.w-8)lx=px-12-tw;if(ly+th>this.h-8)ly=py-12-th;tip.style.left=Math.max(4,lx)+"px";tip.style.top=Math.max(4,ly)+"px"}
+  draw(){
+    if(!this.w) return; const ctx=this.c.getContext("2d"),L=this.L,d=this.dpr,k=this.t.k/this.k0;
+    ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,this.w,this.h);
+    const focus=this.hover>=0?this.hover:this.sel;
+    const nbr=new Set();if(focus>=0){nbr.add(focus);for(const j of L.adj[focus].base)nbr.add(j);for(const j of L.adj[focus].ment)nbr.add(j)}
+    const on=n=>!MATCH||MATCH.has(n.id);
+    const cur=state.route&&L.idx[state.route]!=null?L.idx[state.route]:-1;
+    const line=(l,style,w)=>{const a=L.nodes[l.source.index??l.source],b=L.nodes[l.target.index??l.target];ctx.strokeStyle=style;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(this.sx(a),this.sy(a));ctx.lineTo(this.sx(b),this.sy(b));ctx.stroke()};
+    const dimAll=focus>=0;
+    ctx.globalAlpha=dimAll?0.45:1;
+    if(this.showMent){for(const l of L.ment){const a=L.nodes[l.source.index??l.source],b=L.nodes[l.target.index??l.target];ctx.globalAlpha=(dimAll?0.35:0.7)*(on(a)&&on(b)?1:0.3);line(l,TOK.edge,0.6)}}
+    for(const l of L.base){const a=L.nodes[l.source.index??l.source],b=L.nodes[l.target.index??l.target];ctx.globalAlpha=(dimAll?0.45:1)*(on(a)&&on(b)?1:0.25);line(l,TOK.edge,1)}
+    ctx.globalAlpha=1;
+    if(focus>=0){for(const j of L.adj[focus].base)line({source:focus,target:j},TOK.hi,1.5);for(const j of L.adj[focus].ment)line({source:focus,target:j},TOK.hi,0.8)}
+    const r=Math.max(2.2,Math.min(6,2.6*Math.sqrt(k)));
+    for(const n of L.nodes){
+      const x=this.sx(n),y=this.sy(n);if(x<-10||y<-10||x>this.w+10||y>this.h+10)continue;
+      let a=on(n)?1:0.13; if(focus>=0&&!nbr.has(n.i)) a=Math.min(a,0.3);
+      ctx.globalAlpha=a; ctx.fillStyle=n.page?TOK.ink:TOK[n.g];
+      if(n.view){const s=r*1.25;ctx.fillRect(x-s,y-s,2*s,2*s)}
+      else if(n.page){const s=r*1.5;ctx.beginPath();ctx.moveTo(x,y-s);ctx.lineTo(x+s,y);ctx.lineTo(x,y+s);ctx.lineTo(x-s,y);ctx.closePath();ctx.fill()}
+      else{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+      if(n.i===focus||n.i===cur){ctx.globalAlpha=1;ctx.strokeStyle=TOK.ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,r+3,0,7);ctx.stroke()}
+    }
+    ctx.globalAlpha=1;
+    // group names
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    const glab=[];
+    for(const g of GROUPS){const p=L.gc[g.id];let x=this.sx(p),y=this.sy(p);
+      ctx.font=`600 ${this.mini?12:13}px ${TOK.sans}`;const w=ctx.measureText(g.name).width;
+      x=Math.max(w/2+18,Math.min(this.w-w/2-8,x));y=Math.max(12,Math.min(this.h-12,y));glab.push([x-w/2-14,y-11,x+w/2+8,y+11]);
+      ctx.fillStyle=TOK.halo;ctx.fillRect(x-w/2-14,y-9,w+22,18);ctx.fillStyle=TOK[g.id];ctx.beginPath();ctx.arc(x-w/2-6,y,4,0,7);ctx.fill();
+      ctx.fillStyle=TOK.ink2;ctx.fillText(g.name,x+4,y)}
+    // labels, most linked first, no overlaps
+    ctx.font=`${this.mini?11:12}px ${TOK.sans}`;ctx.textAlign="left";
+    const placed=glab.slice();
+    const budget=Math.round((this.mini?8:16)*k*k*(this.w*this.h)/(900*700)+ (this.mini?4:10));
+    let shown=0;
+    const want=[];if(focus>=0){want.push(L.nodes[focus]);for(const j of nbr)if(j!==focus)want.push(L.nodes[j])}if(cur>=0)want.push(L.nodes[cur]);
+    const tryLabel=(n,force)=>{const x=this.sx(n),y=this.sy(n);if(x<0||y<0||x>this.w||y>this.h)return false;if(!force&&!on(n))return false;
+      const t=shortTitle(BY[n.id].title),w=ctx.measureText(t).width;const bx=[x+r+3,y-8,x+r+5+w,y+8];
+      if(bx[2]>this.w-4){bx[0]=x-r-5-w;bx[2]=x-r-3}
+      if(bx[0]<4)return false;
+      for(const p of placed)if(bx[0]<p[2]&&bx[2]>p[0]&&bx[1]<p[3]&&bx[3]>p[1])return false;
+      placed.push(bx);ctx.fillStyle=TOK.halo;ctx.fillRect(bx[0]-2,bx[1]+1,bx[2]-bx[0]+3,bx[3]-bx[1]-2);ctx.fillStyle=(focus>=0&&!nbr.has(n.i))?TOK.ink3:TOK.ink;ctx.fillText(t,bx[0],y+0.5);return true};
+    for(const n of want)tryLabel(n,true);
+    if(focus<0)for(const n of L.order){if(shown>=budget)break;if(tryLabel(n,false))shown++}
+  }
+}
+
+/* ---------- events ---------- */
+function bindUI(){
+  const q=$("#q");
+  q.addEventListener("input",()=>{state.q=q.value;state.active=-1;q.removeAttribute("aria-activedescendant");renderList();$("#list").scrollTop=0});
+  q.addEventListener("keydown",e=>{
+    if(e.key==="ArrowDown"){e.preventDefault();setActive(state.active+1)}
+    else if(e.key==="ArrowUp"){e.preventDefault();setActive(state.active-1)}
+    else if(e.key==="Enter"){const id=state.results[state.active>=0?state.active:0];if(id){e.preventDefault();location.hash="#"+id}}
+    else if(e.key==="Escape"){if(q.value){e.preventDefault();q.value="";state.q="";state.active=-1;renderList()}else q.blur()}
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key==="/"&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){e.preventDefault();setTab("find");q.focus();q.select()}
+  });
+  $("#fg").onchange=e=>{state.g=e.target.value;state.active=-1;renderList()};
+  $("#fk").onchange=e=>{state.k=e.target.value;state.active=-1;renderList()};
+  $("#tab-find").onclick=()=>{setTab("find");};
+  $("#tab-read").onclick=()=>{if(location.hash==="#map")history.back();setTab("read")};
+  $("#tab-map").onclick=()=>{if(location.hash!=="#map")location.hash="#map";else setTab("map")};
+  window.addEventListener("hashchange",route);
+  matchMedia("(max-width:1100px)").addEventListener("change",placeHood);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{readTokens();Maps.forEach(m=>m.draw())});
+  const th=$("#theme"); const modes=["auto","light","dark"];
+  const apply=m=>{if(m==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.dataset.theme=m;
+    th.textContent="Theme: "+m;th.setAttribute("aria-label","Colour theme: "+(m==="auto"?"follows the system":m));readTokens();Maps.forEach(x=>x.draw())};
+  let mode="auto";try{mode=localStorage.getItem("plbrain-theme")||"auto"}catch(e){}
+  if(!modes.includes(mode))mode="auto";apply(mode);
+  th.onclick=()=>{mode=modes[(modes.indexOf(mode)+1)%3];apply(mode);try{localStorage.setItem("plbrain-theme",mode)}catch(e){}};
+  addEventListener("claude:export",e=>{
+    const rows=ENT.map(x=>({Id:x.id,Title:x.title,Kind:KINDNAME[x.kind]||x.kind,Group:GBY[x.group].name,Area:x.area,Source:x.book,Section:x.section,Prerequisites:x.requires.join(", "),"Other names":x.aliases.join("; ")}));
+    e.detail.setRows("#list",rows);
+  });
+}
+function whenLib(name,cb){if(window[name])return cb();let n=0;const t=setInterval(()=>{if(window[name]||++n>200){clearInterval(t);if(window[name])cb()}},50)}
+
+/* ---------- start ---------- */
+loadJSON("data/graph.json").then(rows=>{
+  const meta=rows.find(r=>r.type==="meta");GROUPS=meta.groups;GROUPS.forEach(g=>GBY[g.id]=g);
+  ENT=rows.filter(r=>r.type==="entry");PAGES=rows.filter(r=>r.type==="page");VIEWS=rows.filter(r=>r.type==="view");
+  for(const x of [...ENT,...PAGES,...VIEWS]) BY[x.id]=x;
+  for(const v of VIEWS) Core.prepView(v,titleOf);
+  for(const e of ENT) e.texfull=!!e.latex;
+  $("#fg").insertAdjacentHTML("beforeend",GROUPS.map(g=>`<option value="${g.id}">${g.name}</option>`).join(""));
+  $("#fk").insertAdjacentHTML("beforeend",KINDS.map(k=>`<option value="${k}">${KINDNAME[k]||k}</option>`).join("")+`<option value="page">Explanation or comparison page</option><option value="view">View (table of systems)</option>`);
+  buildNeighbours();indexAll();readTokens();bindUI();
+  if(window.katex){Core.setKatex(katex.renderToString);katexReady=true}
+  renderList();route();
+  whenLib("katex",()=>{Core.setKatex(katex.renderToString);katexReady=true;if(state.route&&BY[state.route]&&BY[state.route].type==="entry")rerender()});
+  whenLib("d3",()=>{if((!Maps.length&&(!state.route||state.route==="map"))||(BY[state.base]&&BY[state.base].type==="view"&&document.querySelector("#vbody .loading")))rerender()});
+  // bodies after first paint, the open entry's area first
+  const areas=meta.areas.slice(); const cur=BY[state.route]; if(cur&&cur.area){areas.splice(areas.indexOf(cur.area),1);areas.unshift(cur.area)}
+  setTimeout(()=>{
+    const jobs=areas.map(a=>loadJSON(`data/body-${a}.json`).then(rs=>{for(const r of rs)BODY[r.id]=r;const c=BY[state.route];if(c&&c.area===a&&!document.querySelector(".quote"))rerender()}));
+    if(VIEWS.length) jobs.unshift(loadJSON("data/views.json").then(rs=>{for(const r of rs){VBODY[r.id]=r;if(BY[r.id])Core.prepViewBody(BY[r.id],r,titleOf)}if(state.base&&BY[state.base]&&BY[state.base].type==="view")rerender()}));
+    jobs.push(loadJSON("data/pages.json").then(rs=>{for(const r of rs)PBODY[r.id]=r.text;const c=BY[state.route];if(c&&c.type==="page")rerender()}));
+    Promise.all(jobs).then(()=>{bodiesReady=true;indexBodies();if(state.q)renderList();else $("#count")&&renderList();window.__plbrainReady=true});
+  },0);
+}).catch(err=>{$("#read").innerHTML=`<div class="wrap"><p>Could not load the data: ${esc(String(err.message||err))}</p></div>`});
+function rerender(){const st=$("#read").scrollTop;route();$("#read").scrollTop=st}
+window.__plbrain={BY,BODY,PBODY,VBODY,NB,route,Core,get ENT(){return ENT},get PAGES(){return PAGES},get VIEWS(){return VIEWS},search,viewSearch};
+})();
+</script>
+</body>
+</html>

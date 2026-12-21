@@ -332,6 +332,52 @@ pre code{background:none;padding:0;overflow-wrap:normal}
 }
 @media (max-width:540px){.two{grid-template-columns:minmax(0,1fr)}}
 
+/* Back (only in the Home Screen app) and Random */
+#back{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin:-6px -8px -6px -12px;padding:0;border:0;border-radius:8px;background:none;color:var(--accent);cursor:pointer}
+#back[hidden]{display:none}
+#back:disabled{color:var(--ink-3);opacity:.4;cursor:default}
+#back svg{width:22px;height:22px}
+#top .btn{position:relative}
+@media (pointer:coarse){#top .btn::after{content:"";position:absolute;inset:-8px -4px}} /* a 44 px tap target without a taller header */
+#rscrim{position:fixed;inset:0;z-index:40;background:rgba(10,16,26,.26)}
+#rnd{position:fixed;z-index:41;top:56px;right:12px;width:min(360px,calc(100vw - 16px));max-height:calc(100dvh - 72px);overflow:auto;overscroll-behavior:contain;
+  background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.2);padding:10px 14px 14px}
+#rscrim[hidden],#rnd[hidden],#rbar[hidden]{display:none}
+#rnd:focus{outline:none}
+#rnd .rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+#rnd .seg button{padding:7px 11px}
+#rnd .rx,#rbar .rx{border:0;background:none;color:var(--ink-2);cursor:pointer;font-size:22px;line-height:1;width:40px;height:40px;border-radius:8px;flex:none}
+#rnd .rx:hover,#rbar .rx:hover{color:var(--ink);background:var(--accent-soft)}
+#rnd .rk{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0 0 3px}
+#rnd h3{font-size:17px;line-height:1.3;margin:0 0 8px;overflow-wrap:anywhere}
+#rnd .rtx{font-size:14px;color:var(--ink-2);margin:0 0 10px;overflow-wrap:break-word}
+#rnd .strip{margin:0 0 10px}
+#rnd .racts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+#rnd .btn{min-height:40px;padding:7px 14px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none}
+#rnd .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+#rnd .rfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--ink-3)}
+#rnd .rfoot select{padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:13px;max-width:190px}
+#rnd .rnote{font-size:12.5px;color:var(--ink-2);margin:0 0 8px}
+#rnd .rch{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+#rnd .rch .btn[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent)}
+#rnd .rch .btn:disabled{cursor:default}
+#rnd .rch .btn[class*=" t-"]{border-color:currentColor;font-weight:600}
+#rnd .rres{margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line-2);font-size:14px}
+#rnd .rres .vcell{margin:6px 0 0}
+#rnd .rok{font-weight:600}
+#rnd .xl{font-size:.88em}#rnd .xl::before{content:"["}#rnd .xl::after{content:"]"}
+#rbar{position:fixed;z-index:39;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:2px;max-width:calc(100vw - 16px);
+  background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 4px 18px rgba(0,0,0,.16);padding:2px 2px 2px 14px;font-size:13px;color:var(--ink-3);white-space:nowrap}
+#rbar button:not(.rx){border:0;background:none;color:var(--accent);cursor:pointer;font-size:14px;min-height:40px;padding:0 10px;border-radius:20px}
+#rbar button:not(.rx):hover{background:var(--accent-soft)}
+#rbar .rsep{color:var(--line)}
+@media (max-width:760px){
+  #top{gap:8px}
+  #rnd{left:50%;right:auto;transform:translateX(-50%)}
+  #rbar{bottom:calc(58px + env(safe-area-inset-bottom))}
+}
+body:has(#pb-update) #rbar{bottom:calc(112px + env(safe-area-inset-bottom))}
+
 @media (max-width:1100px){
   #app.hood{grid-template-columns:300px minmax(0,1fr);grid-template-areas:"top top" "find read"}
 }
@@ -356,8 +402,10 @@ pre code{background:none;padding:0;overflow-wrap:normal}
 <body>
 <div id="app" data-tab="read">
   <header id="top">
+    <button id="back" type="button" aria-label="Back" title="Back" hidden disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <a id="brand" href="#" aria-label="PL brain, start">PL brain <small>type theory, programming languages, databases</small></a>
     <span class="sp"></span>
+    <button class="btn" id="random" type="button" aria-expanded="false" aria-controls="rnd" title="Somewhere at random">Random</button>
     <a class="btn" id="maplink" href="#map">Map</a>
     <button class="btn" id="theme" type="button" aria-label="Colour theme: follows the system">Theme: auto</button>
   </header>
@@ -384,6 +432,9 @@ pre code{background:none;padding:0;overflow-wrap:normal}
     <button id="tab-map" type="button">Map</button>
   </nav>
 </div>
+<div id="rscrim" hidden></div>
+<div id="rnd" role="dialog" aria-label="Random" tabindex="-1" hidden></div>
+<div id="rbar" role="region" aria-label="Random" hidden></div>
 
 <script id="core">
 /* Text rendering: Markdown for Claude's sections and pages, plain text or TeX for the quotes.
@@ -966,7 +1017,7 @@ function showView(v,row){
   $("#read").querySelectorAll("[data-vmode]").forEach(bt=>bt.onclick=()=>{
     VMODE=bt.dataset.vmode; try{localStorage.setItem("plbrain-viewmode",VMODE)}catch(e){}
     $("#read").querySelectorAll("[data-vmode]").forEach(x=>x.setAttribute("aria-pressed",x===bt));
-    if(state.route!==v.id){history.replaceState(null,"","#"+v.id);state.route=v.id;s.hit=null;document.title=`${v.title} · PL brain`}
+    if(state.route!==v.id){history.replaceState(history.state,"","#"+v.id);state.route=v.id;s.hit=null;document.title=`${v.title} · PL brain`}
     drawMode(v,b,s,VMODE)});
   drawMode(v,b,s,mode);
   setHood(hoodHtml(v.id),true);
@@ -1355,9 +1406,181 @@ function bindUI(){
     e.detail.setRows("#list",rows);
   });
 }
+/* ---------- Back: only in the Home Screen app, which has no Back button of its own ---------- */
+// Every history entry of this visit carries its depth in history.state.plbD: 0 for the one the app opened on, one more for
+// each address opened from there. Back and Forward land on an entry that has one; a new address has none yet. Back is
+// offered only above depth 0, so it never leaves the app. The reader's scroll is kept per depth and given back on return.
+let DEPTH=0;const SCROLL={};
+const standalone=()=>navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+function showBack(){const b=$("#back");b.hidden=!standalone();b.disabled=DEPTH<=0}
+function initBack(){
+  const st0=history.state, d0=st0&&typeof st0.plbD==="number"?st0.plbD:null;
+  if(d0==null) history.replaceState(Object.assign({},st0,{plbD:0}),""); else DEPTH=d0;
+  try{Object.assign(SCROLL,JSON.parse(sessionStorage.getItem("plbrain-scroll")||"{}"))}catch(e){}
+  addEventListener("hashchange",()=>{ // runs before route() draws the new address
+    SCROLL[DEPTH]=$("#read").scrollTop;
+    const st=history.state, d=st&&typeof st.plbD==="number"?st.plbD:null;
+    if(d==null){DEPTH++;for(const k in SCROLL)if(+k>=DEPTH)delete SCROLL[k];history.replaceState(Object.assign({},st,{plbD:DEPTH}),"")}
+    else{DEPTH=d;const y=SCROLL[d];if(y)requestAnimationFrame(()=>requestAnimationFrame(()=>{$("#read").scrollTop=y}))}
+    showBack()});
+  $("#read").addEventListener("scroll",()=>{SCROLL[DEPTH]=$("#read").scrollTop},{passive:true});
+  addEventListener("pagehide",()=>{try{sessionStorage.setItem("plbrain-scroll",JSON.stringify(SCROLL))}catch(e){}});
+  matchMedia("(display-mode: standalone)").addEventListener("change",showBack);
+  $("#back").onclick=()=>{if(DEPTH>0)history.back()};
+  showBack();
+}
+
+/* ---------- Random: Jump, Card or Question, switched in its pop-up and remembered ---------- */
+// Places are entries, explanation and comparison pages, and rows of views. A page or a row has no area of its own: it gets
+// the area most of the entries it mentions or cites are in. Choices use Math.random only when Random is pressed.
+const RSTYLES=[["jump","Jump"],["card","Card"],["question","Question"]];
+const rget=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+const rset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let RSTYLE="jump",RAREA="",RSEEN=new Set(),RSTREAK={n:0,best:0},PLACES=null,QS=null,RLAST=null,RQ=null;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const pickNot=(a,y)=>{const b=a.filter(x=>x!==y);return pick(b.length?b:a)};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const PLAIN={link:id=>`<span class="xl">${esc(titleOf(id))}</span>`}; // in a card or a question a link is shown as its title in brackets, not followed
+function places(){
+  if(PLACES) return PLACES;
+  const areaOf=ids=>{const n={};let best=null;for(const i of ids){const x=BY[i];if(x&&x.type==="entry"){n[x.area]=(n[x.area]||0)+1;if(!best||n[x.area]>n[best])best=x.area}}return best};
+  return PLACES=[...ENT.map(e=>({key:e.id,x:e,area:e.area})),...PAGES.map(p=>({key:p.id,x:p,area:areaOf(p.mentions)})),
+    ...VIEWS.flatMap(v=>v.rows.map(r=>({key:v.id+":"+r.id,x:v,row:r,area:areaOf(r.cites)})))];
+}
+const rpool=()=>places().filter(p=>!RAREA||p.area===RAREA);
+function placeKind(p){
+  const a=p.area?" · "+cap(p.area):"";
+  if(p.row) return `Row of a view · ${p.row.kind}${a}`;
+  if(p.x.type==="page") return (p.x.kind==="explain"?"Explanation":"Comparison")+a;
+  return cap(KINDNAME[p.x.kind]||p.x.kind)+a;
+}
+// the first sentence, or two if the first is short
+function firstSentences(t){
+  t=t.replace(/\s+/g," ").trim(); const re=/[.!?][”’")]?(?= [A-Z*“"(\[])/g; let m,end=t.length,n=0;
+  while((m=re.exec(t))){n++;end=m.index+m[0].length;if(n>=2||end>=150)break}
+  if(!m) end=t.length; return t.slice(0,end);
+}
+function teaser(p){
+  let t="";
+  if(p.row) t=p.row.about;
+  else if(p.x.type==="entry"){const b=BODY[p.x.id];if(b){const s=Object.fromEntries(b.sections);t=s.Idea||s["In house notation"]||""}}
+  else{const b=PBODY[p.x.id];t=b?b.split(/\n\s*\n/).find(x=>x.trim()&&!/^\s*(#|\||```|~~~|[-*+] |\d+[.)] )|^( {4}|\t)/.test(x))||"":p.x.questions[0]||""}
+  return t?firstSentences(t):"";
+}
+function rowQuestion(v,r,c){ // "Does <theory> have / prove <row>?", or null when the row's wording cannot make a question
+  const T=c.name, t=r.title, lc=s=>/^([A-Z][a-z]|A )/.test(s)?s[0].toLowerCase()+s.slice(1):s;
+  if(/\b(whether|that|which)\b/i.test(t)){ // a clause in the title: only an ask of the form "is Lean consistent" will do
+    const names=v.columns.map(x=>x.id).join("|");
+    for(const a of r.asks){const m=new RegExp(`^(is|does|can) (?:${names})((?: [a-z]+)+)$`,"i").exec(a.trim());if(m)return `${cap(m[1].toLowerCase())} ${T}${m[2]}?`}
+    return null}
+  if(/ required$/.test(t)) return `Does ${T} require ${lc(t.replace(/ required$/,""))}?`;
+  const is=/^(The [^,]+?) is (an? [^,]+|[a-z]+)$/.exec(t); if(is) return `In ${T}, is ${lc(is[1])} ${is[2]}?`;
+  return `Does ${T} ${r.kind==="statement"&&!/^(A|An|Definitional) /.test(t)?"prove":"have"} ${lc(t)}?`;
+}
+function questions(){
+  if(QS) return QS; QS={cells:[],pages:[],skipped:[]};
+  for(const v of VIEWS) for(const r of v.rows){let any=false;
+    v.columns.forEach((c,i)=>{const q=rowQuestion(v,r,c);if(q){any=true;QS.cells.push({v,r,i,q})}});
+    if(!any) QS.skipped.push(`${v.id}:${r.id} (${r.title})`)}
+  const QW=/^(What|Why|How|Is|Are|Does|Do|Did|Can|Could|Should|Which|When|Where|Who|May|Might|Must|Was|Were|Will|Would|Has|Have|In (what|which))\b[^?]*\?$/; // a whole question, not "X vs Y?"
+  for(const p of PAGES) for(const q of p.questions){if(QW.test(q.trim()))QS.pages.push({p,q});else QS.skipped.push(`${p.id}: ${q}`)}
+  return QS;
+}
+const TORD={yes:0,partly:1,neither:2,no:3};
+function choices(v,r,i){
+  const out=[r.st[i]], add=l=>{for(const s of shuffle(l.filter(s=>!out.includes(s))))if(out.length<4)out.push(s)};
+  add([...new Set(r.st)]); add([...new Set(v.rows.filter(x=>x.kind===r.kind).flatMap(x=>x.st))]);
+  return out.sort((a,b)=>TORD[Core.tone(a)]-TORD[Core.tone(b)]||a.localeCompare(b));
+}
+function areaOpts(){return `<option value="">Anything</option>`+GROUPS.map(g=>`<optgroup label="${esc(g.name)}">${g.areas.map(a=>`<option value="${esc(a)}"${a===RAREA?" selected":""}>${esc(cap(a))}</option>`).join("")}</optgroup>`).join("")}
+function fillPop(body,focus){
+  const el=$("#rnd");
+  el.innerHTML=`<div class="rhead"><div class="seg" role="group" aria-label="Style of Random">${RSTYLES.map(([s,n])=>`<button type="button" data-rs="${s}" aria-pressed="${s===RSTYLE}">${n}</button>`).join("")}</div><button type="button" class="rx" data-r="close" aria-label="Close" title="Close">×</button></div><div class="rbody">${body}</div>`;
+  if(focus){const f=el.querySelector(focus);if(f)f.focus({preventScroll:true})}
+}
+function nextCard(focus){
+  if(!rpool().length) RAREA="";
+  const pool=rpool(); let left=pool.filter(p=>!RSEEN.has(p.key)), note="";
+  if(!left.length){pool.forEach(p=>RSEEN.delete(p.key));note=`all ${pool.length} seen, starting again`;left=pool.length>1?pool.filter(p=>p.key!==RLAST):pool}
+  const p=pick(left); RLAST=p.key; RSEEN.add(p.key); rset("plbrain-random-seen",JSON.stringify([...RSEEN]));
+  const n=pool.filter(q=>RSEEN.has(q.key)).length, t=teaser(p);
+  fillPop(`<div class="rcard" data-key="${esc(p.key)}"><p class="rk">${esc(placeKind(p))}</p><h3>${esc(p.row?p.row.title:p.x.title)}</h3>
+    ${t?`<p class="rtx">${Core.mdInline(t,PLAIN)}</p>`:""}${p.row?strip(p.x,p.row)+`<p class="rnote">${esc(p.x.title)}</p>`:""}
+    <div class="racts"><a class="btn pri" href="#${esc(p.key)}">Read it</a><button type="button" class="btn" data-r="again">Another</button></div></div>
+    <div class="rfoot"><label>Area <select id="rnd-area">${areaOpts()}</select></label><span id="rnd-seen">${n} of ${pool.length} seen${note?` · ${note}`:""}</span></div>`,focus);
+}
+function nextQuestion(focus){
+  const Q=questions(); const cell=Q.cells.length&&(!Q.pages.length||Math.random()<2/3);
+  if(cell){const c=pickNot(Q.cells,RQ);RQ=c;const {v,r,i,q}=c;
+    fillPop(`<div class="rq" data-key="${esc(v.id+":"+r.id)}" data-col="${esc(v.columns[i].id)}"><p class="rk">Question · ${esc(v.title)}</p><h3>${esc(q)}</h3>
+      <div class="rch" role="group" aria-label="Answers">${choices(v,r,i).map(s=>`<button type="button" class="btn" data-st="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join("")}</div>
+      <div class="rres" aria-live="polite" hidden></div>
+      <div class="racts"><button type="button" class="btn" data-r="again">Another</button></div></div>
+      <div class="rfoot"><span id="rnd-streak">Streak ${RSTREAK.n} · best ${RSTREAK.best}</span><span id="rnd-hint">Tap a status</span></div>`,focus)}
+  else{const c=pickNot(Q.pages,RQ);RQ=c;const {p,q}=c;
+    fillPop(`<div class="rq" data-key="${esc(p.id)}"><p class="rk">Question · ${p.kind==="explain"?"an explanation":"a comparison"} answers it</p><h3>${Core.mdInline(q,PLAIN)}</h3>
+      <p class="rnote">Think it over, then open the page that answers it.</p>
+      <div class="racts"><a class="btn pri" href="#${esc(p.id)}">Show me</a><button type="button" class="btn" data-r="again">Another</button></div></div>`,focus)}
+}
+function answer(bt){
+  const {v,r,i}=RQ, right=r.st[i], ok=bt.dataset.st===right, box=$("#rnd .rres");
+  $("#rnd").querySelectorAll("[data-st]").forEach(b=>{b.disabled=true;b.setAttribute("aria-pressed",b===bt);if(b.dataset.st===right)b.classList.add("t-"+Core.tone(right))});
+  RSTREAK.n=ok?RSTREAK.n+1:0; RSTREAK.best=Math.max(RSTREAK.best,RSTREAK.n); rset("plbrain-random-streak",RSTREAK.n+","+RSTREAK.best);
+  const b=VBODY[v.id], cell=b&&b.rows.find(x=>x.id===r.id)?.cells[i];
+  box.innerHTML=`<p style="margin:0"><span class="rok">${ok?"Right.":"Not quite."}</span>${cell?"":` ${esc(v.columns[i].name)}: ${Core.chip(right)}`}</p>
+    ${cell?`<div class="vcell"><div class="ch"><b>${esc(v.columns[i].name)}</b>${Core.chip(cell.status)}${Core.supMark(cell.support)}</div>${Core.mdInline(cell.text,PLAIN)}</div>`:""}
+    <p style="margin:8px 0 0"><a href="#${esc(v.id+":"+r.id)}">Open the row “${esc(r.title)}”</a></p>`;
+  box.hidden=false; $("#rnd-hint").textContent=""; $("#rnd-streak").textContent=`Streak ${RSTREAK.n} · best ${RSTREAK.best}`;
+  $("#rnd [data-r=again]").focus({preventScroll:true});
+}
+function nextJumpInfo(focus){
+  fillPop(`<p class="rtx">Jump takes you straight to a random place: one of ${places().length} entries, explanation and comparison pages, and rows of views. A small bar stays at the bottom so one more tap gives another.</p>
+    <div class="racts"><button type="button" class="btn pri" data-r="go">Go</button></div>`,focus);
+}
+const nextRandom=focus=>RSTYLE==="card"?nextCard(focus):RSTYLE==="question"?nextQuestion(focus):nextJumpInfo(focus);
+const popOpen=()=>!$("#rnd").hidden;
+function placePop(){
+  const el=$("#rnd"),top=$("#top").getBoundingClientRect().bottom+8,tabs=$("#tabs").getBoundingClientRect().height||0;
+  el.style.top=top+"px"; el.style.maxHeight=Math.max(220,innerHeight-top-tabs-12)+"px";
+  el.style.right=innerWidth>760?Math.max(8,innerWidth-$("#random").getBoundingClientRect().right)+"px":"";
+}
+function openPop(){$("#rscrim").hidden=false;$("#rnd").hidden=false;placePop();$("#random").setAttribute("aria-expanded","true");$("#rnd").focus({preventScroll:true})}
+function closePop(){if(!popOpen())return;$("#rnd").hidden=true;$("#rscrim").hidden=true;$("#random").setAttribute("aria-expanded","false");$("#random").focus({preventScroll:true})}
+function jump(){
+  const p=pick(places().filter(x=>x.key!==state.route)); RLAST=p.key;
+  const bar=$("#rbar");
+  if(bar.hidden){bar.innerHTML=`<span>Random</span><span class="rsep" aria-hidden="true">·</span><button type="button" data-r="again">Another</button><span class="rsep" aria-hidden="true">·</span><button type="button" data-r="style" aria-haspopup="dialog">Style</button><button type="button" class="rx" data-r="close" aria-label="Close the Random bar" title="Close">×</button>`;bar.hidden=false}
+  location.hash="#"+p.key;
+}
+function initRandom(){
+  RSTYLE=rget("plbrain-random","jump"); if(!RSTYLES.some(s=>s[0]===RSTYLE)) RSTYLE="jump";
+  RAREA=rget("plbrain-random-area",""); if(!GROUPS.some(g=>g.areas.includes(RAREA))) RAREA="";
+  try{RSEEN=new Set(JSON.parse(rget("plbrain-random-seen","[]")))}catch(e){RSEEN=new Set()}
+  const [n,best]=rget("plbrain-random-streak","0,0").split(",").map(Number); RSTREAK={n:n||0,best:best||0};
+  $("#random").onclick=()=>{if(popOpen())return closePop(); if(RSTYLE==="jump")return jump(); nextRandom(); openPop()};
+  $("#rscrim").onclick=closePop;
+  $("#rnd").addEventListener("click",e=>{
+    const t=e.target.closest("button,a"); if(!t) return;
+    if(t.tagName==="A") return closePop(); // the link opens its address
+    if(t.dataset.rs){RSTYLE=t.dataset.rs;rset("plbrain-random",RSTYLE);if(RSTYLE!=="jump")$("#rbar").hidden=true;return nextRandom(`[data-rs="${RSTYLE}"]`)}
+    const r=t.dataset.r;
+    if(r==="close") closePop(); else if(r==="again") nextRandom("[data-r=again]"); else if(r==="go"){closePop();jump()}
+    else if(t.dataset.st&&!t.disabled) answer(t)});
+  $("#rnd").addEventListener("change",e=>{if(e.target.id==="rnd-area"){RAREA=e.target.value;rset("plbrain-random-area",RAREA);nextCard("#rnd-area")}});
+  $("#rbar").addEventListener("click",e=>{const r=e.target.closest("button")?.dataset.r;
+    if(r==="again") jump(); else if(r==="style"){nextRandom();openPop()} else if(r==="close"){$("#rbar").hidden=true;$("#random").focus({preventScroll:true})}});
+  document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
+    if(popOpen()){e.preventDefault();closePop()}
+    else if(!$("#rbar").hidden&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){$("#rbar").hidden=true;if($("#rbar").contains(document.activeElement))$("#random").focus({preventScroll:true})}});
+  addEventListener("hashchange",closePop);
+  addEventListener("resize",()=>{if(popOpen())placePop()});
+}
+
 function whenLib(name,cb){if(window[name])return cb();let n=0;const t=setInterval(()=>{if(window[name]||++n>200){clearInterval(t);if(window[name])cb()}},50)}
 
 /* ---------- start ---------- */
+initBack();
 loadJSON("data/graph.json").then(rows=>{
   const meta=rows.find(r=>r.type==="meta");GROUPS=meta.groups;GROUPS.forEach(g=>GBY[g.id]=g);
   ENT=rows.filter(r=>r.type==="entry");PAGES=rows.filter(r=>r.type==="page");VIEWS=rows.filter(r=>r.type==="view");
@@ -1366,7 +1589,7 @@ loadJSON("data/graph.json").then(rows=>{
   for(const e of ENT) e.texfull=!!e.latex;
   $("#fg").insertAdjacentHTML("beforeend",GROUPS.map(g=>`<option value="${g.id}">${g.name}</option>`).join(""));
   $("#fk").insertAdjacentHTML("beforeend",KINDS.map(k=>`<option value="${k}">${KINDNAME[k]||k}</option>`).join("")+`<option value="page">Explanation or comparison page</option><option value="view">View (table of systems)</option>`);
-  buildNeighbours();indexAll();readTokens();bindUI();
+  buildNeighbours();indexAll();readTokens();bindUI();initRandom();
   if(window.katex){Core.setKatex(katex.renderToString);katexReady=true}
   renderList();route();
   whenLib("katex",()=>{Core.setKatex(katex.renderToString);katexReady=true;if(state.route&&BY[state.route]&&BY[state.route].type==="entry")rerender()});
@@ -1381,7 +1604,7 @@ loadJSON("data/graph.json").then(rows=>{
   },0);
 }).catch(err=>{$("#read").innerHTML=`<div class="wrap"><p>Could not load the data: ${esc(String(err.message||err))}</p></div>`});
 function rerender(){const st=$("#read").scrollTop;route();$("#read").scrollTop=st}
-window.__plbrain={BY,BODY,PBODY,VBODY,NB,route,Core,get ENT(){return ENT},get PAGES(){return PAGES},get VIEWS(){return VIEWS},search,viewSearch};
+window.__plbrain={BY,BODY,PBODY,VBODY,NB,route,Core,random:{places,questions,rowQuestion,get style(){return RSTYLE},get depth(){return DEPTH}},get ENT(){return ENT},get PAGES(){return PAGES},get VIEWS(){return VIEWS},search,viewSearch};
 })();
 </script>
 </body>

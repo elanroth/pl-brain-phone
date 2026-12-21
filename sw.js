@@ -11,7 +11,7 @@
  * A new version takes over at once (skipWaiting) but the open page is never reloaded: it shows on the next start.
  */
 const CONFIG = {
- "version": "069321fca394",
+ "version": "e5e32f61a2ed",
  "shell": [
   "./",
   "index.html",

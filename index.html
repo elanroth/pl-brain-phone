@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>PL brain</title>
-<meta name="claude:search" content="PL brain is a private reference on type theory, programming languages and database theory, built on quoted sources. Search 386 entries by name or text, read each one with the source's own words and a restatement, and follow its links to related entries. A map shows how the entries and 23 explanation and comparison pages connect. Views are large tables of how systems differ: the first sets Lean 4, Rocq, Agda, Book HoTT and cubical type theory side by side, row by row, with what each includes or lacks and which statements hold in it, each cell sourced; search shows the rows that might answer a question.">
+<meta name="claude:search" content="PL brain is a private reference on type theory, programming languages and database theory, built on quoted sources. Search 386 entries by name or text, read each one with the source's own words and a restatement, and follow its links to related entries. A map shows how the entries and 23 explanation and comparison pages connect. Views are large tables of how systems differ: the first sets Lean 4, Rocq, Agda, Book HoTT, cubical type theory and other type theories side by side, row by row, with what each includes or lacks and which statements hold in it, each cell sourced; search shows the rows that might answer a question.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- phone copy: added by brain/bin/phone.py -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -35,6 +35,7 @@
   /* status tones in views: text colour, and the tint behind it */
   --t-yes:#1d6a3f; --t-yes-bg:#e0efe5; --t-partly:#7f5208; --t-partly-bg:#f4e9d3;
   --t-neither:#465264; --t-neither-bg:#e3e7ed; --t-no:#a2330d; --t-no-bg:#f7e2da;
+  --t-na:#5d6878; --t-na-bg:transparent; /* n/a, "does not arise": quiet, no tint, a dashed outline */
   --sans:"IBM Plex Sans","Noto Sans Math","STIX Two Math",system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"STIX Two Text","STIX Two Math","Noto Sans Math",Georgia,"Times New Roman",serif;
   --mono:"IBM Plex Mono","STIX Two Math","Noto Sans Math",ui-monospace,Menlo,Consolas,monospace;
@@ -51,6 +52,7 @@
     --g-equality:#8c9b05; --g-dependent:#b64991; --g-databases:#925f1e;
     --t-yes:#8ad3a3; --t-yes-bg:rgba(84,178,118,.17); --t-partly:#e8bf6d; --t-partly-bg:rgba(214,160,60,.17);
     --t-neither:#b7c1cf; --t-neither-bg:rgba(160,175,195,.14); --t-no:#f4a089; --t-no-bg:rgba(232,112,82,.17);
+    --t-na:#929dad; --t-na-bg:transparent;
   }
 }
 :root[data-theme="dark"]{
@@ -64,6 +66,7 @@
   --g-equality:#8c9b05; --g-dependent:#b64991; --g-databases:#925f1e;
   --t-yes:#8ad3a3; --t-yes-bg:rgba(84,178,118,.17); --t-partly:#e8bf6d; --t-partly-bg:rgba(214,160,60,.17);
   --t-neither:#b7c1cf; --t-neither-bg:rgba(160,175,195,.14); --t-no:#f4a089; --t-no-bg:rgba(232,112,82,.17);
+  --t-na:#929dad; --t-na-bg:transparent;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -227,6 +230,8 @@ pre code{background:none;padding:0;overflow-wrap:normal}
 .chip b{font-weight:600;color:var(--ink)}
 .t-yes{color:var(--t-yes);background:var(--t-yes-bg)}.t-partly{color:var(--t-partly);background:var(--t-partly-bg)}
 .t-neither{color:var(--t-neither);background:var(--t-neither-bg)}.t-no{color:var(--t-no);background:var(--t-no-bg)}
+.t-na{color:var(--t-na);background:var(--t-na-bg)}
+.chip.t-na{border-style:dashed;border-color:currentColor;font-weight:400}
 .sup{display:inline-block;font-size:10.5px;line-height:1.4;color:var(--ink-3);border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-left:4px;letter-spacing:.02em;vertical-align:1px;white-space:nowrap}
 .sup.s-brain{color:var(--ink-2)}.sup.s-none{border-style:dashed}
 .strip{display:flex;flex-wrap:wrap;gap:3px 4px;margin:3px 0 1px}
@@ -249,6 +254,8 @@ pre code{background:none;padding:0;overflow-wrap:normal}
 .vctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--ink-2);margin:0 0 10px}
 .vctl fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;min-width:0}
 .vctl legend{float:left;font-weight:600;padding:0;margin-right:2px}
+.vctl .vall{border:0;background:none;padding:2px 0;color:var(--accent);cursor:pointer;font-size:13px;text-decoration:underline;text-underline-offset:2px}
+@media (pointer:coarse){.vctl .vall{padding:8px 0;margin:-6px 0}}
 .vctl label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
 .vctl select{padding:3px 5px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:13px;max-width:100%}
 .vnote{font-size:12.5px;color:var(--ink-3);margin:0 0 6px}
@@ -277,6 +284,7 @@ pre code{background:none;padding:0;overflow-wrap:normal}
 .vt tr.hit>*{background-image:linear-gradient(var(--accent-soft),var(--accent-soft))}
 .vt tr.hit>th{box-shadow:inset 3px 0 0 var(--accent),1px 0 0 var(--line)}
 .vt td:hover{background-image:linear-gradient(var(--accent-soft),var(--accent-soft))}
+.vt td.hitc{box-shadow:inset 0 0 0 2px var(--accent)}
 .pgrp{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);margin:18px 0 8px}
 .prow{border:1px solid var(--line-2);border-radius:8px;background:var(--card);padding:10px 12px;margin:0 0 10px;scroll-margin-top:12px}
 .prow h3{margin:0 0 2px;font-size:15px}
@@ -299,6 +307,7 @@ pre code{background:none;padding:0;overflow-wrap:normal}
 .mn{cursor:pointer;outline:none}
 .mn rect.box{stroke:currentColor;stroke-width:1.4}
 .mn.t-yes rect.box{fill:var(--t-yes-bg)}.mn.t-partly rect.box{fill:var(--t-partly-bg)}.mn.t-neither rect.box{fill:var(--t-neither-bg)}.mn.t-no rect.box{fill:var(--t-no-bg)}
+.mn.t-na rect.box{fill:var(--t-na-bg);stroke-dasharray:6 4}
 .mn{background:none}
 .mn rect.under{fill:var(--card)}
 .mn .t1{font:600 12px var(--sans);fill:var(--ink)}
@@ -744,13 +753,15 @@ function normMap(s){
 }
 function texInline(t,ent){if(!ent.tex)return esc(t);const st=[];const s=esc(extractMath(t,ent.texfull,st));return fillMath(s,st)}
 
-/* Views. A status falls in one of four tones, shown by colour and by a glyph, never by colour alone. */
+/* Views. A status falls in one of five tones, shown by colour and by a glyph, never by colour alone.
+   n/a ("does not arise": the row's notion cannot be stated in that theory) is the quiet fifth: a dash, no tint, a dashed outline. */
 const TONE={"built-in":"yes",definitional:"yes",theorem:"yes",proved:"yes",optional:"partly",encodable:"partly",axiom:"partly",believed:"partly",
-  independent:"neither",open:"neither",absent:"no",refuted:"no",fails:"no"};
-const GLYPH={yes:"✓",partly:"◐",neither:"○",no:"✗"};
+  independent:"neither",open:"neither",absent:"no",refuted:"no",fails:"no","n/a":"na"};
+const GLYPH={yes:"✓",partly:"◐",neither:"○",no:"✗",na:"–"};
+const NA="n/a";
 const tone=s=>TONE[s]||"neither";
-function chip(status,col,hl){const t=tone(status);
-  return `<span class="chip t-${t}${hl?" hl":""}"${col?` title="${esc(col)}: ${esc(status)}"`:""}>${col?`<b>${esc(col)}</b>`:""}<span class="gl" aria-hidden="true">${GLYPH[t]}</span>${esc(status)}</span>`}
+function chip(status,col,hl){const t=tone(status),tip=(col?col+": ":"")+status+(t==="na"?", does not arise in this theory":"");
+  return `<span class="chip t-${t}${hl?" hl":""}"${col||t==="na"?` title="${esc(tip)}"`:""}>${col?`<b>${esc(col)}</b>`:""}<span class="gl" aria-hidden="true">${GLYPH[t]}</span>${esc(status)}</span>`}
 const SUPPORT={brain:["entry","Sourced to an entry of this reference"],web:["web","Sourced to a web page, not to an entry"],none:["unsourced","No source: marked unsourced by its author"]};
 function supMark(s){const [w,t]=SUPPORT[s]||SUPPORT.none;return `<span class="sup s-${esc(s)}" title="${t}">${w}</span>`}
 /* normalised text of a view from graph.json; title(id) names an entry for [[id]] */
@@ -787,7 +798,7 @@ function viewHits(v,q){
   return out;
 }
 return {esc,md,mdInline,renderQuote,texInline,norm,normMap,MACROS,fixMath,extractMath,
-  TONE,GLYPH,tone,chip,supMark,prepView,prepViewBody,viewHits,
+  TONE,GLYPH,NA,tone,chip,supMark,prepView,prepViewBody,viewHits,
   setKatex(f){katexRender=f}};
 })();
 if(typeof module!=="undefined") module.exports=Core;
@@ -993,9 +1004,11 @@ function showPage(p){
 const VMODES=[["table","Table"],["pair","Two theories"],["map","Map"]];
 let VMODE="table"; try{VMODE=localStorage.getItem("plbrain-viewmode")||"table"}catch(e){}
 const VS={}; // per view: what the controls are set to, for this visit
+const NARROWCOLS=5; // a phone starts the table with the first five columns; the picker and "Show all" add the rest
 function vstate(v){
   if(!VS[v.id]){const ids=v.columns.map(c=>c.id),pick=(w,d)=>ids.includes(w)?w:ids[d]||ids[0];
-    VS[v.id]={hide:new Set(),group:"",kind:"",differ:false,open:new Set(),a:pick("lean",0),b:pick("rocq",1),theory:ids[0],node:null,agree:false,hit:null}}
+    const narrow=ids.length>NARROWCOLS&&window.matchMedia&&matchMedia("(max-width:760px)").matches;
+    VS[v.id]={hide:new Set(narrow?ids.slice(NARROWCOLS):[]),group:"",kind:"",differ:false,open:new Set(),a:pick("lean",0),b:pick("rocq",1),theory:ids[0],node:null,agree:false,hit:null}}
   return VS[v.id];
 }
 function inViews(id){
@@ -1026,7 +1039,7 @@ function showView(v,row){
   h+=`<h2 style="margin-top:12px">Answers${voice("Written by Claude, checked by other Claude agents")}</h2><ul class="qs">${v.questions.map(q=>`<li>${Core.mdInline(q,CTX)}</li>`).join("")}</ul>`;
   if(!b){ h+=`<p class="loading">Loading the table…</p></div>`; $("#read").innerHTML=h; setHood(hoodHtml(v.id),true); return }
   h+=`<details class="vintro"><summary>How to read this view, and what each column means</summary>${Core.md(b.intro,CTX)}<dl>${b.columns.map(c=>`<dt>${esc(c.name)}</dt><dd>${Core.mdInline(c.desc,CTX)}</dd>`).join("")}</dl></details>`;
-  h+=`<p class="vlegend"><span>Status:</span>${["yes","partly","neither","no"].map(t=>`<span class="chip t-${t}"><span class="gl" aria-hidden="true">${Core.GLYPH[t]}</span>${{yes:"holds, has it",partly:"partly, by axiom or option",neither:"independent or open",no:"fails, lacks it"}[t]}</span>`).join("")}
+  h+=`<p class="vlegend"><span>Status:</span>${["yes","partly","neither","no","na"].map(t=>`<span class="chip t-${t}"><span class="gl" aria-hidden="true">${Core.GLYPH[t]}</span>${{yes:"holds, has it",partly:"partly, by axiom or option",neither:"independent or open",no:"fails, lacks it",na:"does not arise"}[t]}</span>`).join("")}
     <span style="margin-left:6px">Source:</span>${Core.supMark("brain")} an entry ${Core.supMark("web")} a web page ${Core.supMark("none")} none</p>`;
   h+=`<div id="vbody"></div></div>`;
   $("#read").innerHTML=h;
@@ -1045,14 +1058,20 @@ function drawMode(v,b,s,mode){
   const opt=(val,cur,name)=>`<option value="${esc(val)}"${val===cur?" selected":""}>${esc(name)}</option>`;
   const kinds=[...new Set(v.rows.map(r=>r.kind))];
   el.innerHTML=`<div class="vctl">
-    <fieldset><legend>Columns</legend>${v.columns.map(c=>`<label><input type="checkbox" data-col="${esc(c.id)}"${s.hide.has(c.id)?"":" checked"}>${esc(c.name)}</label>`).join("")}</fieldset>
+    <fieldset><legend>Columns</legend>${v.columns.map(c=>`<label><input type="checkbox" data-col="${esc(c.id)}"${s.hide.has(c.id)?"":" checked"}>${esc(c.name)}</label>`).join("")}${s.hide.size?`<button type="button" class="vall" id="vf-all">Show all ${v.columns.length}</button>`:""}</fieldset>
     <label>Group <select id="vf-g">${opt("",s.group,"All groups")}${v.groups.map(g=>opt(g,s.group,g)).join("")}</select></label>
     <label>Kind <select id="vf-k">${opt("",s.kind,"All kinds")}${kinds.map(k=>opt(k,s.kind,k)).join("")}</select></label>
     <label><input type="checkbox" id="vf-d"${s.differ?" checked":""}>Only rows where the shown columns differ</label></div>
     <p class="vnote" id="vcount" aria-live="polite"></p><div id="vtab"></div>`;
   el.querySelectorAll("[data-col]").forEach(x=>x.onchange=()=>{
     if(!x.checked&&s.hide.size>=v.columns.length-1){x.checked=true;return}
-    x.checked?s.hide.delete(x.dataset.col):s.hide.add(x.dataset.col); drawTable(v,b,s)});
+    x.checked?s.hide.delete(x.dataset.col):s.hide.add(x.dataset.col); drawTable(v,b,s);
+    const all=$("#vf-all"); if(all&&!s.hide.size) all.remove();
+    else if(!all&&s.hide.size) x.closest("fieldset").insertAdjacentHTML("beforeend",`<button type="button" class="vall" id="vf-all">Show all ${v.columns.length}</button>`),bindAll()});
+  const bindAll=()=>{const all=$("#vf-all"); if(all) all.onclick=()=>{const first=v.columns.find(c=>s.hide.has(c.id));s.hide.clear();
+    el.querySelectorAll("[data-col]").forEach(x=>x.checked=true); all.remove(); drawTable(v,b,s);
+    const f=first&&el.querySelector(`[data-col="${CSS.escape(first.id)}"]`); if(f) f.focus()}};
+  bindAll();
   $("#vf-g").onchange=e=>{s.group=e.target.value;drawTable(v,b,s)};
   $("#vf-k").onchange=e=>{s.kind=e.target.value;drawTable(v,b,s)};
   $("#vf-d").onchange=e=>{s.differ=e.target.checked;drawTable(v,b,s)};
@@ -1075,6 +1094,18 @@ function drawTable(v,b,s){
     for(const r of rs){const open=s.open.has(r.id);
       h+=`<tr id="vr-${esc(r.id)}" data-row="${esc(r.id)}" class="${open?"open":""}${s.hit===r.id?" hit":""}"><th scope="row"><button type="button" class="rbtn" aria-expanded="${open}"><span class="caret" aria-hidden="true">▶</span><span>${esc(r.title)}</span></button><span class="rkind">${esc(r.kind)}</span><p class="about">${Core.mdInline(r.about,CTX)}</p><a class="rlink" href="#${v.id}:${esc(r.id)}">Link to this row</a></th>${cols.map(i=>`<td>${cellHtml(v,b,r,i,false)}</td>`).join("")}</tr>`}}
   $("#vtab").innerHTML=h+`</tbody></table></div>`;
+}
+let VCOLHINT=null; // {to: address, col: column id}, set by a tap on a[data-vcol], used once by route()
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-vcol]");
+  if(a) VCOLHINT={to:decodeURIComponent((a.getAttribute("href")||"").replace(/^#/,"")),col:a.dataset.vcol}},true);
+function scrollToCol(v){ // bring the hinted column's cell (or its header) into the table's box, past the sticky first column
+  const s=v&&VS[v.id]; if(!s||!s.scol) return; const id=s.scol; s.scol=null;
+  const box=document.querySelector(".tbl.vt"); if(!box) return;
+  const k=v.columns.map((c,i)=>i).filter(i=>!s.hide.has(v.columns[i].id)).indexOf(colIdx(v,id)); if(k<0) return;
+  const hs=box.querySelectorAll("thead th"), th=hs[k+1]; if(!th) return;
+  box.scrollLeft=Math.max(0,th.offsetLeft-hs[0].offsetWidth);
+  box.querySelectorAll("td.hitc").forEach(x=>x.classList.remove("hitc"));
+  const tr=s.hit&&document.getElementById("vr-"+s.hit), td=tr&&tr.children[k+1]; if(td) td.classList.add("hitc");
 }
 function scrollToRow(id){
   const tr=document.getElementById("vr-"+id); if(!tr) return;
@@ -1100,6 +1131,7 @@ function drawPair(v,b,s,el){
   $("#vp-swap").onclick=()=>{[s.a,s.b]=[s.b,s.a];drawPair(v,b,s,el);$("#vp-swap").focus()};
   const ag=$("#vp-agree"); if(ag) ag.onclick=()=>{s.agree=!s.agree;ag.setAttribute("aria-expanded",s.agree);ag.textContent=`${s.agree?"Hide":"Show"} the ${same.length} ${same.length===1?"row":"rows"} where they agree`;$("#vp-agreelist").hidden=!s.agree};
 }
+const andList=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" and "+l[l.length-1];
 /* the Relations section as a small graph: rows are boxes, implies is an arrow, contradicts a dashed line with ✗ */
 function drawVMap(v,b,s,el){
   if(typeof d3==="undefined"){el.innerHTML=`<p class="loading">The map needs d3, which has not loaded yet.</p>`;return}
@@ -1110,9 +1142,9 @@ function drawVMap(v,b,s,el){
   b.relations.forEach((x,k)=>{
     const R=node(x.right);
     if(x.left.length===1) links.push({source:node(x.left[0]),target:R,verb:x.verb,k});
-    else{const j=nodes.length;nodes.push({id:"+"+k,join:true});links.push({source:node(x.left[0]),target:j,verb:"join",k},{source:node(x.left[1]),target:j,verb:"join",k},{source:j,target:R,verb:x.verb,k})}});
+    else{const j=nodes.length;nodes.push({id:"+"+k,join:true,prem:x.left.length});for(const y of x.left)links.push({source:node(y),target:j,verb:"join",k});links.push({source:j,target:R,verb:x.verb,k})}});
   nodes.forEach((n,i)=>{const a=2*Math.PI*i/nodes.length;n.x=220*Math.cos(a);n.y=160*Math.sin(a)});
-  if(narrow){ // a phone: two columns, boxes in the order the relations name them, a join halfway between its rows
+  if(narrow){ // a phone: two columns, boxes in the order the relations name them, a join at the mean of its rows
     let k=0; for(const n of nodes) if(!n.join){n.x=k%2?76:-76;n.y=k*72;k++}
     for(const l of links) if(nodes[l.target].join){const j=nodes[l.target];j.n=(j.n||0)+1;j.y=((j.y||0)*(j.n-1)+nodes[l.source].y)/j.n;j.x=0}
   } else d3.forceSimulation(nodes).force("link",d3.forceLink(links).distance(l=>l.verb==="join"?100:230).strength(.5))
@@ -1127,14 +1159,14 @@ function drawVMap(v,b,s,el){
   const lines=t=>{const w=t.split(" "),out=[""];for(const x of w){const c=out[out.length-1];if((c+" "+x).trim().length<=(narrow?20:23))out[out.length-1]=(c+" "+x).trim();else out.push(x)}
     if(out.length>2){out.length=2;out[1]=out[1].slice(0,21)+"…"}return out};
   for(const n of nodes){
-    if(n.join){svg+=`<circle class="jn" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="5"><title>Both rows together</title></circle>`;continue}
+    if(n.join){svg+=`<circle class="jn" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="5"><title>${n.prem>2?`These ${n.prem} rows together`:"Both rows together"}</title></circle>`;continue}
     const r=n.row,st=r.st[ti],t=Core.tone(st),L=lines(r.title);
     svg+=`<g class="mn t-${t}" tabindex="0" role="button" data-row="${esc(r.id)}" aria-pressed="${s.node===r.id}" aria-label="${esc(r.title)}: ${esc(v.columns[ti].name)} ${esc(st)}" transform="translate(${n.x.toFixed(1)},${n.y.toFixed(1)})"><title>${esc(r.title)}</title>
       <rect class="ring" x="${-RW/2-4}" y="${-RH/2-4}" width="${RW+8}" height="${RH+8}" rx="10"/><rect class="under" x="${-RW/2}" y="${-RH/2}" width="${RW}" height="${RH}" rx="7"/><rect class="box" x="${-RW/2}" y="${-RH/2}" width="${RW}" height="${RH}" rx="7"/>
       ${L.map((x,i)=>`<text class="t1" text-anchor="middle" y="${(L.length===1?-5:-13)+i*15}">${esc(x)}</text>`).join("")}<text class="t2" text-anchor="middle" y="${L.length===1?14:20}">${Core.GLYPH[t]} ${esc(st)}</text></g>`}
   const W=Math.ceil(x1-x0),H=Math.ceil(y1-y0);
   el.innerHTML=`<div class="vctl"><label>Theory <select id="vm-t">${v.columns.map((c,i)=>`<option value="${esc(c.id)}"${i===ti?" selected":""}>${esc(c.name)}</option>`).join("")}</select></label>
-    <span>→ implies · <span style="color:var(--t-no)">- - ✗ - -</span> contradicts · ● joins two rows that together contradict a third</span></div>
+    <span>→ implies · <span style="color:var(--t-no)">- - ✗ - -</span> contradicts · ● joins rows that only together imply or contradict another</span></div>
     <div class="vmapw"><svg width="${W}" height="${H}" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${W} ${H}" role="group" aria-label="Relations between rows, with each row's status in ${esc(v.columns[ti].name)}">
     <defs><marker id="vm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="arrow" d="M0,0L10,5L0,10z"/></marker></defs>${svg}</svg></div>
     <div class="vsel" id="vm-sel" aria-live="polite"></div>`;
@@ -1146,7 +1178,7 @@ function drawVMap(v,b,s,el){
     const rel=b.relations.filter(x=>x.left.includes(r.id)||x.right===r.id);
     box.innerHTML=`<h3><a href="#${v.id}:${esc(r.id)}">${esc(r.title)}</a> <span class="voice">${esc(r.kind)}</span></h3><p class="meta">${Core.mdInline(r.about,CTX)}</p>
       <div class="cells">${v.columns.map((c,i)=>cellHtml(v,b,r,i,true)).join("")}</div>
-      <h4>Relations</h4><ul>${rel.map(x=>`<li><strong>${x.left.map(y=>esc(byId[y].title)).join(" together with ")}</strong> ${x.verb} <strong>${esc(byId[x.right].title)}</strong>: ${Core.mdInline(x.text,CTX)} ${Core.supMark(x.support)}</li>`).join("")}</ul>`};
+      <h4>Relations</h4><ul>${rel.map(x=>`<li><strong>${andList(x.left.map(y=>esc(byId[y].title)))}</strong>${x.left.length>1?" together":""} ${x.verb} <strong>${esc(byId[x.right].title)}</strong>: ${Core.mdInline(x.text,CTX)} ${Core.supMark(x.support)}</li>`).join("")}</ul>`};
   showSel();
 }
 function hoodHtml(id){
@@ -1214,10 +1246,14 @@ function route(to){ // to: an address to draw without changing the URL (for the 
   // #view-<name>:<row-id> is one row of a view
   const ci=h.indexOf(":"), vb=ci>0&&BY[h.slice(0,ci)]&&BY[h.slice(0,ci)].type==="view"?h.slice(0,ci):null, row=vb?h.slice(ci+1):null;
   const base=vb||h;
+  // a link about one column of a view (data-vcol, set at tap time): show that column too, and scroll the table to it
+  const hint=VCOLHINT&&VCOLHINT.to===h?VCOLHINT.col:null; VCOLHINT=null;
+  if(hint&&BY[base]&&BY[base].type==="view"&&colIdx(BY[base],hint)>=0){const s=vstate(BY[base]);s.hide.delete(hint);s.scol=hint}
   state.route=h||null; state.base=base||null;
   if(!h) showStart(); else if(h==="map") showMap(); else if(BY[base]) ({page:showPage,view:showView,entry:showEntry})[BY[base].type](BY[base],row); else showMissing(h);
   $("#read").scrollTop=0;
   if(row) requestAnimationFrame(()=>scrollToRow(row));
+  if(hint) requestAnimationFrame(()=>scrollToCol(BY[base]));
   const t=h==="map"?"map":"read"; setTab(t);
   const vr=row&&BY[base].rows.find(r=>r.id===row);
   document.title=vr?`${vr.title} · ${BY[base].title} · PL brain`:h&&BY[base]?`${BY[base].title} · PL brain`:h==="map"?"Map · PL brain":"PL brain";
@@ -1535,15 +1571,15 @@ function rowQuestion(v,r,c){ // "Does <theory> have / prove <row>?", or null whe
 function questions(){
   if(QS) return QS; QS={cells:[],pages:[],skipped:[]};
   for(const v of VIEWS) for(const r of v.rows){let any=false;
-    v.columns.forEach((c,i)=>{const q=rowQuestion(v,r,c);if(q){any=true;QS.cells.push({v,r,i,q})}});
+    v.columns.forEach((c,i)=>{const q=rowQuestion(v,r,c);if(q){any=true;if(r.st[i]!==Core.NA)QS.cells.push({v,r,i,q})}}); // never ask what does not arise
     if(!any) QS.skipped.push(`${v.id}:${r.id} (${r.title})`)}
   const QW=/^(What|Why|How|Is|Are|Does|Do|Did|Can|Could|Should|Which|When|Where|Who|May|Might|Must|Was|Were|Will|Would|Has|Have|In (what|which))\b[^?]*\?$/; // a whole question, not "X vs Y?"
   for(const p of PAGES) for(const q of p.questions){if(QW.test(q.trim()))QS.pages.push({p,q});else QS.skipped.push(`${p.id}: ${q}`)}
   return QS;
 }
-const TORD={yes:0,partly:1,neither:2,no:3};
-function choices(v,r,i){
-  const out=[r.st[i]], add=l=>{for(const s of shuffle(l.filter(s=>!out.includes(s))))if(out.length<4)out.push(s)};
+const TORD={yes:0,partly:1,neither:2,no:3,na:4};
+function choices(v,r,i){ // n/a is never a choice (and never the answer: questions() leaves those cells out)
+  const out=[r.st[i]], add=l=>{for(const s of shuffle(l.filter(s=>!out.includes(s)&&s!==Core.NA)))if(out.length<4)out.push(s)};
   add([...new Set(r.st)]); add([...new Set(v.rows.filter(x=>x.kind===r.kind).flatMap(x=>x.st))]);
   return out.sort((a,b)=>TORD[Core.tone(a)]-TORD[Core.tone(b)]||a.localeCompare(b));
 }
@@ -1588,7 +1624,7 @@ function nextQuestion(focus){
       <div class="rres" aria-live="polite" hidden></div>
       <div class="racts"><a class="btn pri" href="#${esc(p.id)}">Show me</a><button type="button" class="btn" data-r="hint">A hint</button><button type="button" class="btn" data-r="again">Another</button></div></div>`,focus)}
 }
-const moreOn=ids=>ids.length?`<p class="rmore"><span>More on this</span>${ids.map(id=>chipOf(placeOf(id))).join("")}</p>`:"";
+const moreOn=(ids,vcol)=>ids.length?`<p class="rmore"><span>More on this</span>${ids.map(id=>{const h=chipOf(placeOf(id));return vcol&&placeOf(id).view?h.replace("<a ",`<a data-vcol="${esc(vcol)}" `):h}).join("")}</p>`:""; // a view chip carries the question's column
 function answer(bt){
   const {v,r,i}=RQ, right=r.st[i], ok=bt.dataset.st===right, box=$("#rnd .rres");
   $("#rnd").querySelectorAll("[data-st]").forEach(b=>{b.disabled=true;b.setAttribute("aria-pressed",b===bt);if(b.dataset.st===right)b.classList.add("t-"+Core.tone(right))});
@@ -1599,7 +1635,7 @@ function answer(bt){
   if(!more.length) more=[v.id]; // a row sourced only to web pages: its view
   box.innerHTML=`<p style="margin:0"><span class="rok">${ok?"Right.":"Not quite."}</span>${cell?"":` ${esc(v.columns[i].name)}: ${Core.chip(right)}`}</p>
     ${cell?`<div class="vcell"><div class="ch"><b>${esc(v.columns[i].name)}</b>${Core.chip(cell.status)}${Core.supMark(cell.support)}</div>${Core.mdInline(cell.text,PAGELINK)}</div>`:""}
-    ${moreOn(more)}<p style="margin:8px 0 0"><a class="rrow" href="#${esc(v.id+":"+r.id)}">Open the row “${esc(r.title)}”</a></p>`;
+    ${moreOn(more,v.columns[i].id)}<p style="margin:8px 0 0"><a class="rrow" href="#${esc(v.id+":"+r.id)}" data-vcol="${esc(v.columns[i].id)}">Open the row “${esc(r.title)}”</a></p>`;
   box.hidden=false; $("#rnd-hint").textContent=""; $("#rnd-streak").textContent=`Streak ${RSTREAK.n} · best ${RSTREAK.best}`;
   $("#rnd [data-r=again]").focus({preventScroll:true});
 }

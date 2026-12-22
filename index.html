@@ -370,7 +370,23 @@ pre code{background:none;padding:0;overflow-wrap:normal}
   background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 4px 18px rgba(0,0,0,.16);padding:2px 2px 2px 14px;font-size:13px;color:var(--ink-3);white-space:nowrap}
 #rbar button:not(.rx){border:0;background:none;color:var(--accent);cursor:pointer;font-size:14px;min-height:40px;padding:0 10px;border-radius:20px}
 #rbar button:not(.rx):hover{background:var(--accent-soft)}
-#rbar .rsep{color:var(--line)}
+#rbar .rlab{margin-right:2px}
+#rbar button:disabled{color:var(--ink-3);opacity:.45;cursor:default;background:none}
+#rnd .rtrail{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:none;color:var(--accent);cursor:pointer;font-size:13px;text-align:left;padding:0 6px 0 0;margin:-4px 0 4px;min-height:34px;border-radius:6px}
+#rnd .rtrail:hover{text-decoration:underline}
+#rnd h3:focus{outline:none}
+#rnd .rrel{margin:10px 0 0}
+#rnd .rrel h4,#rnd .rmore>span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0 0 6px;font-weight:600}
+#rnd .rchips,#rnd .rmore{display:flex;flex-wrap:wrap;gap:6px}
+#rnd .rmore{margin:10px 0 0}
+#rnd .rmore>span{flex:0 0 100%;margin:0}
+#rnd .rnote .rchip{margin-left:4px;vertical-align:middle}
+#rnd .rchip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:32px;padding:4px 11px;border:1px solid var(--line);border-radius:16px;background:var(--quote);color:var(--ink);font-size:13px;line-height:1.3;cursor:pointer;text-align:left;text-decoration:none}
+#rnd .rchip>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#rnd .rchip .dot{margin:0;flex:none}
+#rnd .rchip:hover{border-color:var(--accent);text-decoration:none}
+#rnd .rtx a,#rnd .vcell a{padding:6px 0;margin:-6px 0} /* a taller tap area for a link in running text, same line height */
+@media (pointer:coarse){#rnd .rchip{min-height:40px}#rnd .rtrail{min-height:40px}#rnd .rtx a,#rnd .vcell a{padding:10px 0;margin:-10px 0}}
 @media (max-width:760px){
   #top{gap:8px}
   #rnd{left:50%;right:auto;transform:translateX(-50%)}
@@ -1431,29 +1447,65 @@ function initBack(){
 }
 
 /* ---------- Random: Jump, Card or Question, switched in its pop-up and remembered ---------- */
-// Places are entries, explanation and comparison pages, and rows of views. A page or a row has no area of its own: it gets
-// the area most of the entries it mentions or cites are in. Choices use Math.random only when Random is pressed.
+// Places are entries, explanation and comparison pages, and rows of views; views themselves are places too, but only
+// reached through links. A page or a row has no area of its own: it gets the area most of the entries it mentions or cites
+// are in. Every place leads on: Card follows links inside the pop-up (a trail), Question opens what it cites on the page,
+// Jump's Nearby walks the links at random. Choices use Math.random only when a button is pressed.
 const RSTYLES=[["jump","Jump"],["card","Card"],["question","Question"]];
 const rget=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
 const rset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-let RSTYLE="jump",RAREA="",RSEEN=new Set(),RSTREAK={n:0,best:0},PLACES=null,QS=null,RLAST=null,RQ=null;
+let RSTYLE="jump",RAREA="",RSEEN=new Set(),RSTREAK={n:0,best:0},PLACES=null,PLACEBY=null,QS=null,RLAST=null,RQ=null,RTRAIL=[],RCUR="",RPREV="";
+const RMISS=new Set(); // ids cited in text shown by Random that have no target (shown as plain text)
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const pickNot=(a,y)=>{const b=a.filter(x=>x!==y);return pick(b.length?b:a)};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
-const PLAIN={link:id=>`<span class="xl">${esc(titleOf(id))}</span>`}; // in a card or a question a link is shown as its title in brackets, not followed
+const miss=id=>{RMISS.add(id);return `<span>${esc(id)}</span>`};
+const PLAIN={link:id=>BY[id]?`<span class="xl">${esc(titleOf(id))}</span>`:miss(id)}; // shown, not tappable (a question before its answer)
+const CARDLINK={link:id=>BY[id]?`<a href="#${id}" class="xl" data-k="${id}">${esc(titleOf(id))}</a>`:miss(id)}; // opens as a card in the pop-up
+const PAGELINK={link:id=>BY[id]?`<a href="#${id}" class="xl">${esc(titleOf(id))}</a>`:miss(id)}; // opens on the page
 function places(){
   if(PLACES) return PLACES;
   const areaOf=ids=>{const n={};let best=null;for(const i of ids){const x=BY[i];if(x&&x.type==="entry"){n[x.area]=(n[x.area]||0)+1;if(!best||n[x.area]>n[best])best=x.area}}return best};
-  return PLACES=[...ENT.map(e=>({key:e.id,x:e,area:e.area})),...PAGES.map(p=>({key:p.id,x:p,area:areaOf(p.mentions)})),
+  PLACES=[...ENT.map(e=>({key:e.id,x:e,area:e.area})),...PAGES.map(p=>({key:p.id,x:p,area:areaOf(p.mentions)})),
     ...VIEWS.flatMap(v=>v.rows.map(r=>({key:v.id+":"+r.id,x:v,row:r,area:areaOf(r.cites)})))];
+  PLACEBY={}; for(const p of PLACES) PLACEBY[p.key]=p;
+  for(const v of VIEWS) PLACEBY[v.id]={key:v.id,x:v,view:true,area:areaOf(v.mentions)};
+  return PLACES;
 }
+const placeOf=k=>{places();return k&&PLACEBY[k]||null};
+const ptitle=p=>p.row?p.row.title:p.x.title;
 const rpool=()=>places().filter(p=>!RAREA||p.area===RAREA);
 function placeKind(p){
   const a=p.area?" · "+cap(p.area):"";
   if(p.row) return `Row of a view · ${p.row.kind}${a}`;
+  if(p.view) return `View · ${p.x.rows.length} rows${a}`;
   if(p.x.type==="page") return (p.x.kind==="explain"?"Explanation":"Comparison")+a;
   return cap(KINDNAME[p.x.kind]||p.x.kind)+a;
+}
+const pdot=p=>p.row||p.view?"vw":p.x.type==="page"?"pg":"g-"+p.x.group;
+/* What a place links to, in kinds: for an entry what it builds on, what builds on it, its typed links, the pages and views
+   that mention it, the rows of views that cite it, and entries it mentions or is mentioned by; for a page the entries it
+   mentions; for a row its cited entries and its view; for a view the entries it mentions and its rows. */
+function nearBuckets(p){
+  const B=[], add=keys=>{keys=[...new Set(keys)].filter(k=>k!==p.key&&placeOf(k));if(keys.length)B.push(keys)};
+  if(p.row){add(p.row.cites);add([p.x.id])}
+  else if(p.view){add((NB[p.x.id]||{}).Mentions||[]);add(p.x.rows.map(r=>p.x.id+":"+r.id))}
+  else if(p.x.type==="page") add(Object.values(NB[p.x.id]||{}).flat());
+  else{const nb=NB[p.x.id]||{}, ms=nb.Mentions||[], mi=nb["Mentioned in"]||[];
+    add(nb.Needs||[]); add(nb["Needed by"]||[]);
+    add(Object.keys(nb).filter(k=>!["Needs","Needed by","Mentions","Mentioned in"].includes(k)).flatMap(k=>nb[k]));
+    add([...mi,...ms].filter(k=>BY[k].type!=="entry"));
+    add((VCITE[p.x.id]||[]).map(({v,r})=>v.id+":"+r.id));
+    add([...ms,...mi].filter(k=>BY[k].type==="entry"))}
+  return B;
+}
+const nearKeys=p=>p?[...new Set(nearBuckets(p).flat())]:[];
+function related(p){ // up to 6, one kind after another, places not seen yet first
+  const B=nearBuckets(p), out=[];
+  for(const seen of [false,true]){const L=B.map(b=>b.filter(k=>RSEEN.has(k)===seen));
+    for(let i=0;out.length<6&&L.some(l=>i<l.length);i++) for(const l of L) if(i<l.length&&out.length<6&&!out.includes(l[i])) out.push(l[i])}
+  return out.map(placeOf);
 }
 // the first sentence, or two if the first is short
 function firstSentences(t){
@@ -1461,11 +1513,13 @@ function firstSentences(t){
   while((m=re.exec(t))){n++;end=m.index+m[0].length;if(n>=2||end>=150)break}
   if(!m) end=t.length; return t.slice(0,end);
 }
+const firstPara=s=>s.split(/\n\s*\n/).find(x=>x.trim()&&!/^\s*(#|\||```|~~~|[-*+] |\d+[.)] )|^( {4}|\t)/.test(x))||"";
 function teaser(p){
   let t="";
   if(p.row) t=p.row.about;
+  else if(p.view){const b=VBODY[p.x.id];t=b?firstPara(b.intro):p.x.questions[0]||""}
   else if(p.x.type==="entry"){const b=BODY[p.x.id];if(b){const s=Object.fromEntries(b.sections);t=s.Idea||s["In house notation"]||""}}
-  else{const b=PBODY[p.x.id];t=b?b.split(/\n\s*\n/).find(x=>x.trim()&&!/^\s*(#|\||```|~~~|[-*+] |\d+[.)] )|^( {4}|\t)/.test(x))||"":p.x.questions[0]||""}
+  else{const b=PBODY[p.x.id];t=b?firstPara(b):p.x.questions[0]||""}
   return t?firstSentences(t):"";
 }
 function rowQuestion(v,r,c){ // "Does <theory> have / prove <row>?", or null when the row's wording cannot make a question
@@ -1497,16 +1551,26 @@ function areaOpts(){return `<option value="">Anything</option>`+GROUPS.map(g=>`<
 function fillPop(body,focus){
   const el=$("#rnd");
   el.innerHTML=`<div class="rhead"><div class="seg" role="group" aria-label="Style of Random">${RSTYLES.map(([s,n])=>`<button type="button" data-rs="${s}" aria-pressed="${s===RSTYLE}">${n}</button>`).join("")}</div><button type="button" class="rx" data-r="close" aria-label="Close" title="Close">×</button></div><div class="rbody">${body}</div>`;
+  el.scrollTop=0;
   if(focus){const f=el.querySelector(focus);if(f)f.focus({preventScroll:true})}
 }
+const chipOf=(p,attr)=>`<${attr?"button type=\"button\"":"a"} class="rchip" ${attr?`data-k="${esc(p.key)}"`:`href="#${esc(p.key)}"`} title="${esc(placeKind(p))}"><span class="dot ${pdot(p)}" aria-hidden="true"></span><span>${esc(ptitle(p))}</span></${attr?"button":"a"}>`;
+const markSeen=k=>{RSEEN.add(k);rset("plbrain-random-seen",JSON.stringify([...RSEEN]))};
 function nextCard(focus){
   if(!rpool().length) RAREA="";
   const pool=rpool(); let left=pool.filter(p=>!RSEEN.has(p.key)), note="";
   if(!left.length){pool.forEach(p=>RSEEN.delete(p.key));note=`all ${pool.length} seen, starting again`;left=pool.length>1?pool.filter(p=>p.key!==RLAST):pool}
-  const p=pick(left); RLAST=p.key; RSEEN.add(p.key); rset("plbrain-random-seen",JSON.stringify([...RSEEN]));
-  const n=pool.filter(q=>RSEEN.has(q.key)).length, t=teaser(p);
-  fillPop(`<div class="rcard" data-key="${esc(p.key)}"><p class="rk">${esc(placeKind(p))}</p><h3>${esc(p.row?p.row.title:p.x.title)}</h3>
-    ${t?`<p class="rtx">${Core.mdInline(t,PLAIN)}</p>`:""}${p.row?strip(p.x,p.row)+`<p class="rnote">${esc(p.x.title)}</p>`:""}
+  const p=pick(left); RLAST=p.key; markSeen(p.key); RTRAIL=[p.key];
+  showCard(p,note,focus);
+}
+function openCard(k){const p=placeOf(k);if(!p)return;RTRAIL.push(k);markSeen(k);showCard(p,"","h3")}
+function trailBack(){if(RTRAIL.length<2)return;RTRAIL.pop();showCard(placeOf(RTRAIL[RTRAIL.length-1]),"",RTRAIL.length>1?"[data-r=trail]":"h3")}
+function showCard(p,note,focus){
+  const pool=rpool(), n=pool.filter(q=>RSEEN.has(q.key)).length, t=teaser(p), prev=RTRAIL.length>1&&placeOf(RTRAIL[RTRAIL.length-2]), rel=related(p);
+  fillPop(`<div class="rcard" data-key="${esc(p.key)}">${prev?`<button type="button" class="rtrail" data-r="trail" aria-label="Back to the card ${esc(ptitle(prev))}">‹ ${esc(ptitle(prev))}</button>`:""}
+    <p class="rk">${esc(placeKind(p))}</p><h3 tabindex="-1">${esc(ptitle(p))}</h3>
+    ${t?`<p class="rtx">${Core.mdInline(t,CARDLINK)}</p>`:""}${p.row?strip(p.x,p.row)+`<p class="rnote">In the view ${chipOf(placeOf(p.x.id),1)}</p>`:""}
+    ${rel.length?`<div class="rrel"><h4>Related</h4><div class="rchips">${rel.map(q=>chipOf(q,1)).join("")}</div></div>`:""}
     <div class="racts"><a class="btn pri" href="#${esc(p.key)}">Read it</a><button type="button" class="btn" data-r="again">Another</button></div></div>
     <div class="rfoot"><label>Area <select id="rnd-area">${areaOpts()}</select></label><span id="rnd-seen">${n} of ${pool.length} seen${note?` · ${note}`:""}</span></div>`,focus);
 }
@@ -1521,21 +1585,31 @@ function nextQuestion(focus){
   else{const c=pickNot(Q.pages,RQ);RQ=c;const {p,q}=c;
     fillPop(`<div class="rq" data-key="${esc(p.id)}"><p class="rk">Question · ${p.kind==="explain"?"an explanation":"a comparison"} answers it</p><h3>${Core.mdInline(q,PLAIN)}</h3>
       <p class="rnote">Think it over, then open the page that answers it.</p>
-      <div class="racts"><a class="btn pri" href="#${esc(p.id)}">Show me</a><button type="button" class="btn" data-r="again">Another</button></div></div>`,focus)}
+      <div class="rres" aria-live="polite" hidden></div>
+      <div class="racts"><a class="btn pri" href="#${esc(p.id)}">Show me</a><button type="button" class="btn" data-r="hint">A hint</button><button type="button" class="btn" data-r="again">Another</button></div></div>`,focus)}
 }
+const moreOn=ids=>ids.length?`<p class="rmore"><span>More on this</span>${ids.map(id=>chipOf(placeOf(id))).join("")}</p>`:"";
 function answer(bt){
   const {v,r,i}=RQ, right=r.st[i], ok=bt.dataset.st===right, box=$("#rnd .rres");
   $("#rnd").querySelectorAll("[data-st]").forEach(b=>{b.disabled=true;b.setAttribute("aria-pressed",b===bt);if(b.dataset.st===right)b.classList.add("t-"+Core.tone(right))});
   RSTREAK.n=ok?RSTREAK.n+1:0; RSTREAK.best=Math.max(RSTREAK.best,RSTREAK.n); rset("plbrain-random-streak",RSTREAK.n+","+RSTREAK.best);
   const b=VBODY[v.id], cell=b&&b.rows.find(x=>x.id===r.id)?.cells[i];
+  const inCell=new Set(cell?[...cell.text.matchAll(/\[\[([a-z0-9-]+)\]\]/g)].map(m=>m[1]):[]), cites=r.cites.filter(id=>placeOf(id));
+  let more=[...new Set([...cites.filter(id=>!inCell.has(id)),...cites])].slice(0,3); // the row's cited entries, those not already in the sentence first
+  if(!more.length) more=[v.id]; // a row sourced only to web pages: its view
   box.innerHTML=`<p style="margin:0"><span class="rok">${ok?"Right.":"Not quite."}</span>${cell?"":` ${esc(v.columns[i].name)}: ${Core.chip(right)}`}</p>
-    ${cell?`<div class="vcell"><div class="ch"><b>${esc(v.columns[i].name)}</b>${Core.chip(cell.status)}${Core.supMark(cell.support)}</div>${Core.mdInline(cell.text,PLAIN)}</div>`:""}
-    <p style="margin:8px 0 0"><a href="#${esc(v.id+":"+r.id)}">Open the row “${esc(r.title)}”</a></p>`;
+    ${cell?`<div class="vcell"><div class="ch"><b>${esc(v.columns[i].name)}</b>${Core.chip(cell.status)}${Core.supMark(cell.support)}</div>${Core.mdInline(cell.text,PAGELINK)}</div>`:""}
+    ${moreOn(more)}<p style="margin:8px 0 0"><a class="rrow" href="#${esc(v.id+":"+r.id)}">Open the row “${esc(r.title)}”</a></p>`;
   box.hidden=false; $("#rnd-hint").textContent=""; $("#rnd-streak").textContent=`Streak ${RSTREAK.n} · best ${RSTREAK.best}`;
   $("#rnd [data-r=again]").focus({preventScroll:true});
 }
+function hint(bt){ // a page question: three entries the page mentions, chosen now, each opening on the page
+  const p=RQ.p, box=$("#rnd .rres"), ids=shuffle((NB[p.id]?.Mentions||[]).filter(id=>BY[id]&&BY[id].type==="entry")).slice(0,3);
+  box.innerHTML=ids.length?moreOn(ids):`<p class="rnote" style="margin:0">This page mentions no entries.</p>`; box.hidden=false; bt.remove();
+  $("#rnd .rres .rchip,#rnd [data-r=again]")?.focus({preventScroll:true});
+}
 function nextJumpInfo(focus){
-  fillPop(`<p class="rtx">Jump takes you straight to a random place: one of ${places().length} entries, explanation and comparison pages, and rows of views. A small bar stays at the bottom so one more tap gives another.</p>
+  fillPop(`<p class="rtx">Jump takes you straight to a random place: one of ${places().length} entries, explanation and comparison pages, and rows of views. A small bar stays at the bottom: Another for a new random place, Nearby for a random place linked from the one you are on.</p>
     <div class="racts"><button type="button" class="btn pri" data-r="go">Go</button></div>`,focus);
 }
 const nextRandom=focus=>RSTYLE==="card"?nextCard(focus):RSTYLE==="question"?nextQuestion(focus):nextJumpInfo(focus);
@@ -1547,33 +1621,44 @@ function placePop(){
 }
 function openPop(){$("#rscrim").hidden=false;$("#rnd").hidden=false;placePop();$("#random").setAttribute("aria-expanded","true");$("#rnd").focus({preventScroll:true})}
 function closePop(){if(!popOpen())return;$("#rnd").hidden=true;$("#rscrim").hidden=true;$("#random").setAttribute("aria-expanded","false");$("#random").focus({preventScroll:true})}
-function jump(){
-  const p=pick(places().filter(x=>x.key!==state.route)); RLAST=p.key;
+const routeKey=()=>decodeURIComponent(location.hash.replace(/^#/,""));
+function showBar(){
   const bar=$("#rbar");
-  if(bar.hidden){bar.innerHTML=`<span>Random</span><span class="rsep" aria-hidden="true">·</span><button type="button" data-r="again">Another</button><span class="rsep" aria-hidden="true">·</span><button type="button" data-r="style" aria-haspopup="dialog">Style</button><button type="button" class="rx" data-r="close" aria-label="Close the Random bar" title="Close">×</button>`;bar.hidden=false}
-  location.hash="#"+p.key;
+  if(bar.hidden){bar.innerHTML=`<span class="rlab">Random</span><button type="button" data-r="again">Another</button><button type="button" data-r="near" title="A random place linked from this one">Nearby</button><button type="button" data-r="style" aria-haspopup="dialog">Style</button><button type="button" class="rx" data-r="close" aria-label="Close the Random bar" title="Close">×</button>`;bar.hidden=false}
+  updateNear();
+}
+// where we are, read from the address itself: it changes at once, while hashchange (and the page's redraw) comes a moment later
+function syncCur(){const k=routeKey();if(k!==RCUR){RPREV=RCUR;RCUR=k}return RCUR}
+function updateNear(){const b=$("#rbar [data-r=near]");if(b)b.disabled=!nearKeys(placeOf(syncCur())).length}
+function jump(){const p=pick(places().filter(x=>x.key!==syncCur()));RLAST=p.key;location.hash="#"+p.key;showBar()}
+function nearby(){ // a random walk: a place linked from this one, not the one just left if there is another
+  const ks=nearKeys(placeOf(syncCur())); if(!ks.length) return;
+  location.hash="#"+pickNot(ks,RPREV); showBar();
 }
 function initRandom(){
   RSTYLE=rget("plbrain-random","jump"); if(!RSTYLES.some(s=>s[0]===RSTYLE)) RSTYLE="jump";
   RAREA=rget("plbrain-random-area",""); if(!GROUPS.some(g=>g.areas.includes(RAREA))) RAREA="";
   try{RSEEN=new Set(JSON.parse(rget("plbrain-random-seen","[]")))}catch(e){RSEEN=new Set()}
   const [n,best]=rget("plbrain-random-streak","0,0").split(",").map(Number); RSTREAK={n:n||0,best:best||0};
+  RCUR=routeKey();
   $("#random").onclick=()=>{if(popOpen())return closePop(); if(RSTYLE==="jump")return jump(); nextRandom(); openPop()};
   $("#rscrim").onclick=closePop;
   $("#rnd").addEventListener("click",e=>{
     const t=e.target.closest("button,a"); if(!t) return;
-    if(t.tagName==="A") return closePop(); // the link opens its address
+    if(t.dataset.k){e.preventDefault();return openCard(t.dataset.k)} // a link or chip in a card: that place as a card
+    if(t.tagName==="A"){if((t.getAttribute("href")||"").startsWith("#"))closePop();return} // opens on the page; a web link opens as elsewhere
     if(t.dataset.rs){RSTYLE=t.dataset.rs;rset("plbrain-random",RSTYLE);if(RSTYLE!=="jump")$("#rbar").hidden=true;return nextRandom(`[data-rs="${RSTYLE}"]`)}
     const r=t.dataset.r;
     if(r==="close") closePop(); else if(r==="again") nextRandom("[data-r=again]"); else if(r==="go"){closePop();jump()}
+    else if(r==="trail") trailBack(); else if(r==="hint") hint(t);
     else if(t.dataset.st&&!t.disabled) answer(t)});
   $("#rnd").addEventListener("change",e=>{if(e.target.id==="rnd-area"){RAREA=e.target.value;rset("plbrain-random-area",RAREA);nextCard("#rnd-area")}});
   $("#rbar").addEventListener("click",e=>{const r=e.target.closest("button")?.dataset.r;
-    if(r==="again") jump(); else if(r==="style"){nextRandom();openPop()} else if(r==="close"){$("#rbar").hidden=true;$("#random").focus({preventScroll:true})}});
+    if(r==="again") jump(); else if(r==="near") nearby(); else if(r==="style"){nextRandom();openPop()} else if(r==="close"){$("#rbar").hidden=true;$("#random").focus({preventScroll:true})}});
   document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
     if(popOpen()){e.preventDefault();closePop()}
     else if(!$("#rbar").hidden&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){$("#rbar").hidden=true;if($("#rbar").contains(document.activeElement))$("#random").focus({preventScroll:true})}});
-  addEventListener("hashchange",closePop);
+  addEventListener("hashchange",()=>{syncCur();closePop();updateNear()});
   addEventListener("resize",()=>{if(popOpen())placePop()});
 }
 
@@ -1604,7 +1689,7 @@ loadJSON("data/graph.json").then(rows=>{
   },0);
 }).catch(err=>{$("#read").innerHTML=`<div class="wrap"><p>Could not load the data: ${esc(String(err.message||err))}</p></div>`});
 function rerender(){const st=$("#read").scrollTop;route();$("#read").scrollTop=st}
-window.__plbrain={BY,BODY,PBODY,VBODY,NB,route,Core,random:{places,questions,rowQuestion,get style(){return RSTYLE},get depth(){return DEPTH}},get ENT(){return ENT},get PAGES(){return PAGES},get VIEWS(){return VIEWS},search,viewSearch};
+window.__plbrain={BY,BODY,PBODY,VBODY,NB,route,Core,random:{places,questions,rowQuestion,placeOf,near:k=>nearKeys(placeOf(k)),related:k=>related(placeOf(k)).map(p=>p.key),missing:RMISS,get trail(){return RTRAIL.slice()},get cur(){return [RCUR,RPREV]},get style(){return RSTYLE},get depth(){return DEPTH}},get ENT(){return ENT},get PAGES(){return PAGES},get VIEWS(){return VIEWS},search,viewSearch};
 })();
 </script>
 </body>
